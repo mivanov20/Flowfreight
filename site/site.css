@@ -3531,3 +3531,192 @@ html[data-theme] .pricing-details li::before {
   background: var(--muted);
   color: var(--muted);
 }
+
+/* Consultation form */
+.consult-section {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1.1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding: clamp(3rem, 6vw, 5rem) max(1.25rem, calc((100% - min(1100px, 90vw)) / 2));
+}
+
+.consult-copy h2 {
+  margin: 0.55rem 0 1rem;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+
+.consult-copy > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.consult-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.consult-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.consult-form input:not([type="hidden"]),
+.consult-form select,
+.consult-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.65rem 0.7rem;
+  font: inherit;
+  font-weight: 400;
+}
+
+.consult-form input:focus-visible,
+.consult-form select:focus-visible,
+.consult-form textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.consult-wide {
+  grid-column: 1 / -1;
+}
+
+.consult-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.consult-form .btn {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.65rem 1.4rem;
+}
+
+.consult-form .btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.consult-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.thank-you-section {
+  width: 100%;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: clamp(4rem, 9vw, 7rem) 1.25rem;
+}
+
+.thank-you-section h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.thank-you-section p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.thank-you-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .consult-section {
+    grid-template-columns: 1fr;
+  }
+
+  .consult-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Spam-trap field: invisible to people, takes no space and never causes sideways scrolling */
+.consult-form .hp-field {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Privacy page */
+.legal-page {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5rem) 1.25rem;
+}
+
+.legal-page h1 {
+  margin: 0.4rem 0 0.5rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.legal-page h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.legal-page p {
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.legal-page .legal-updated {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.legal-page a {
+  color: var(--orange-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+
+.consult-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.consult-note a {
+  color: var(--orange-text);
+}

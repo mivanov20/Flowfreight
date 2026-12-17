@@ -1,5 +1,5 @@
-import lightLogo from "../assets/uploads/light logo.png";
-import darkLogo from "../assets/uploads/dark logo.png";
+const lightLogo = new URL("../assets/uploads/light logo.png", import.meta.url).href;
+const darkLogo = new URL("../assets/uploads/dark logo.png", import.meta.url).href;
 
 const workflowMessages = {
   onboarding: "Start with a client intake checklist, define responsibilities, and lock down communication channels in week one.",

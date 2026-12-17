@@ -6,6 +6,7 @@
   <meta name="description" content="Contact FlowFreight for bookkeeping, tax, compliance, and U.S. operations support for trucking companies.">
   <link rel="stylesheet" href="site.css">
   <script src="app.js" type="module"></script>
+  <script src="contact-form.js" type="module"></script>
   <title>FlowFreight | Contact Us</title>
 </head>
 <body>
@@ -67,6 +68,52 @@
         </address>
       </div>
     </section>
+      <section class="section consult-section" aria-labelledby="consult-title">
+      <div class="consult-copy">
+        <p class="eyebrow">Request a consultation</p>
+        <h2 id="consult-title">Tell us about your operation.</h2>
+        <p>Share a few details and we will get back to you with the next step.</p>
+      </div>
+      <form class="consult-form" action="https://formsubmit.co/contact@flowfreight.ca" method="POST">
+        <input type="hidden" name="_subject" value="New consultation request - FlowFreight website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="thank-you.html">
+        <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label for="cf-name">Name
+          <input id="cf-name" type="text" name="name" autocomplete="name" required>
+        </label>
+        <label for="cf-company">Company
+          <input id="cf-company" type="text" name="company" autocomplete="organization" required>
+        </label>
+        <label for="cf-email">Email
+          <input id="cf-email" type="email" name="email" autocomplete="email" spellcheck="false" required>
+        </label>
+        <label for="cf-phone">Phone
+          <input id="cf-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <label for="cf-concern" class="consult-wide">What do you need help with?
+          <select id="cf-concern" name="concern" required>
+            <option value="">Select one option</option>
+            <option>Bookkeeping</option>
+            <option>Income tax</option>
+            <option>IFTA reporting</option>
+            <option>Compliance and audits</option>
+            <option>Starting a trucking company</option>
+            <option>Operating in the United States</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label for="cf-message" class="consult-wide">Anything else we should know? (optional)
+          <textarea id="cf-message" name="message" rows="4"></textarea>
+        </label>
+        <div class="consult-actions consult-wide">
+          <button class="btn" type="submit">Send Request</button>
+          <p class="consult-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="consult-wide consult-note">See our <a href="privacy.html">Privacy Policy</a> for how we use your details.</p>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer" aria-label="Site footer">
@@ -87,7 +134,7 @@
     </div>
     <div class="footer-bottom">
       <p class="footer-copyright">&copy; 2026 FlowFreight, All rights reserved.</p>
-      <div class="footer-legal-links"><a href="#privacy">Privacy Policy</a><span class="footer-legal-divider" aria-hidden="true">|</span><a href="#terms">Terms of Service</a></div>
+      <div class="footer-legal-links"><a href="privacy.html">Privacy Policy</a><span class="footer-legal-divider" aria-hidden="true">|</span><a href="#terms">Terms of Service</a></div>
     </div>
   </footer>
 </body>
