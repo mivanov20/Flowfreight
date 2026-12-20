@@ -5,109 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="FlowFreight answers for carriers: registrations, compliance, audits, bookkeeping, tax, IFTA, and U.S. operations.">
   <title>FlowFreight | Answers</title>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tailwind.css">
   <script src="app.js" type="module"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body class="font-sans">
+  <a class="skip-link underline absolute top-0 -left-[10000px] z-1000 bg-[#111] px-[0.85rem] py-[0.6rem] text-white focus:top-4 focus:left-4" href="#main-content">Skip to main content</a>
 
-  <header class="site-header" aria-label="Primary navigation">
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="FlowFreight home">
-        <span class="brand-logo" aria-hidden="true">
+  <header class="site-header sticky top-0 z-100 border-b border-line bg-header shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-[18px]" aria-label="Primary navigation">
+    <div class="relative mx-auto flex min-h-[4.8rem] w-[min(1320px,94vw)] items-center justify-between gap-[0.8rem] max-[1181px]:flex-wrap max-[861px]:py-[0.6rem]">
+      <a class="inline-flex items-center gap-[0.55rem]" href="index.html" aria-label="FlowFreight home">
+        <span class="grid size-12 place-items-center overflow-hidden" aria-hidden="true">
           <img
             src="../assets/uploads/light logo.png"
             data-logo-light="../assets/uploads/light logo.png"
             data-logo-dark="../assets/uploads/dark logo.png"
             alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
           >
         </span>
-        <span class="brand-name">FlowFreight</span>
+        <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap">FlowFreight</span>
       </a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="bookkeeping-tax.html">Bookkeeping & Tax</a>
-        <a href="compliance.html">Compliance Services</a>
-        <a href="start-business.html">Start a Business</a>
-        <a href="us-operations.html">U.S. Operations</a>
-        <a href="answers.html" aria-current="page">Answers</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="contact.html">Contact Us</a>
+      <nav class="flex flex-wrap items-center gap-[0.12rem] rounded-full border border-line bg-nav-track p-[0.22rem] max-[1181px]:order-3 max-[1181px]:flex-[1_0_100%] max-[1181px]:rounded-[18px]">
+        <a href="index.html" class="nav-link">Home</a>
+        <a class="nav-link" href="bookkeeping-tax.html">Bookkeeping & Tax</a>
+        <a class="nav-link" href="compliance.html">Compliance Services</a>
+        <a class="nav-link" href="start-business.html">Start a Business</a>
+        <a class="nav-link" href="us-operations.html">U.S. Operations</a>
+        <a href="answers.html" aria-current="page" class="nav-link bg-[rgba(255,122,26,0.16)]! text-accent!">Answers</a>
+        <a class="nav-link" href="pricing.html">Pricing</a>
+        <a class="nav-link bg-[linear-gradient(180deg,#d2650e,#c2410c)] text-[0.9rem]! leading-[1.2]! font-[750]! text-white! shadow-[0_8px_20px_rgba(194,65,12,0.38)] hover:bg-[#b45309] hover:bg-none hover:shadow-[0_0_0_1px_rgba(255,176,104,0.45),0_10px_26px_rgba(255,122,26,0.4)]" href="contact.html">Contact Us</a>
       </nav>
-      <div class="menu-wrap">
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="theme-popup" aria-expanded="false">
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-        </button>
-        <div class="theme-popup" id="theme-popup">
-          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark Mode</button>
-        </div>
+      <div class="relative inline-flex items-center max-[1181px]:ml-auto">
+        <button class="theme-toggle dolphin-switch outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch light or dark mode"></button>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="page-content answers-page">
-    <section class="hero photo-hero answers-hero" id="top">
-      <div class="answers-hero-photo photo-hero-bg">
-        <img src="../assets/6.1.png" alt="Commercial freight trucks operating on the highway">
+  <main id="main-content" class="page-content grid w-full answers-page">
+    <section class="relative flex overflow-hidden min-h-[clamp(460px,calc(100vw/1.488),70svh)] w-full items-start justify-center max-[640px]:mt-6 bg-[#07090e] max-[640px]:min-h-0 max-[640px]:flex-col max-[640px]:items-stretch max-[640px]:after:hidden after:pointer-events-none after:absolute after:inset-0 after:z-0 after:bg-[linear-gradient(180deg,rgba(7,9,14,0.84)_0%,rgba(7,9,14,0.62)_36%,rgba(7,9,14,0.38)_68%,rgba(7,9,14,0.58)_100%)] after:content-['']" id="top">
+      <div class="hero-photo max-[640px]:relative max-[640px]:inset-auto max-[640px]:aspect-[1792/1204] max-[640px]:w-full">
+        <img src="../assets/6.1.png" alt="" aria-hidden="true">
+        <img src="../assets/6.1.png" alt="Two people reviewing paperwork with a calculator and laptop at an office desk">
       </div>
-      <div class="answers-hero-copy photo-hero-overlay">
-        <p class="kicker">Carrier Questions, Practical Answers</p>
-        <h1 class="photo-hero-title">Questions,<br>Answered.</h1>
-        <p class="answers-hero-subtitle">Practical insights for trucking companies.</p>
-        <label class="answers-search-wrap" for="answers-search">
+      <div class="relative z-2 flex w-full flex-col items-start justify-center px-gutter py-8 text-left text-[#f6f3ee] max-[640px]:pt-10 max-[640px]:pb-12">
+        <p class="eyebrow">Carrier Questions, Practical Answers</p>
+        <h1 class="mt-[0.45rem] text-[clamp(1.6rem,4.2vw,2.85rem)] leading-[1.15] font-[760] tracking-[-0.04em] [text-shadow:0_2px_12px_rgba(0,0,0,0.75)]">Questions,<br>Answered.</h1>
+        <p class="mt-5 text-[clamp(1.15rem,2.5vw,1.7rem)] leading-[1.25] font-semibold [text-shadow:0_1px_8px_rgba(0,0,0,0.7)]">Practical insights for trucking companies.</p>
+        <label class="mt-8 block w-full max-w-[31rem]" for="answers-search">
           <span class="sr-only">Search answers</span>
-          <input id="answers-search" type="search" placeholder="Search answers..." autocomplete="off">
+          <input class="w-full rounded-full border border-[rgba(246,243,238,0.18)] bg-[rgba(7,9,14,0.55)] px-4 py-[0.85rem] text-[#f6f3ee] in-data-[theme=light]:bg-white in-data-[theme=light]:text-[#17140f]" id="answers-search" type="search" placeholder="Search answers..." autocomplete="off">
         </label>
+        <div class="mt-3 grid w-full max-w-[31rem] gap-2 text-left" id="answers-suggestions" aria-live="polite"></div>
       </div>
     </section>
 
-    <section class="section featured-reading" id="featured-reading">
-      <h2>Featured Reading</h2>
-      <div class="featured-reading-grid">
-        <article class="featured-reading-card">
-          <a class="featured-reading-image" href="answers.html?topic=bookkeeping#all-answers">
-            <img src="../assets/2.1..jpg" alt="Two people reviewing financial records together at an office desk">
-          </a>
-          <div class="featured-reading-copy">
-            <h3>Bookkeeping</h3>
-            <p>What should be in<br>Your books every month?</p>
-            <a class="featured-reading-link" href="answers.html?topic=bookkeeping#all-answers">Read article <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="featured-reading-card">
-          <a class="featured-reading-image" href="answers.html?topic=ifta#all-answers">
-            <img src="../assets/2.1..jpg" alt="Two people reviewing financial records together at an office desk">
-          </a>
-          <div class="featured-reading-copy">
-            <h3>IFTA Reporting</h3>
-            <p>IFTA Reporting: What Records<br>Do you Actually need?</p>
-            <a class="featured-reading-link" href="answers.html?topic=ifta#all-answers">Read article <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="featured-reading-card">
-          <a class="featured-reading-image" href="answers.html?topic=audits#all-answers">
-            <img src="../assets/3.1.jpg" alt="Advisor reviewing compliance paperwork at an office desk">
-          </a>
-          <div class="featured-reading-copy">
-            <h3>Carrier Audits</h3>
-            <p>What Triggers a Carrier Audit -<br>and what gets reviewed?</p>
-            <a class="featured-reading-link" href="answers.html?topic=audits#all-answers">Read article <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section browse-topics-section" id="browse-by-topic">
-      <div class="topic-browse-layout">
-        <div class="topic-browse-heading">
-          <h2>Browse By Topic</h2>
+    <section class="w-full px-gutter py-section" id="browse-by-topic">
+      <div>
+        <div>
+          <h2 class="section-title">Browse By Topic</h2>
         </div>
-        <div class="topic-filters" role="tablist" aria-label="Answer topics">
-          <button type="button" class="answer-topic-btn" data-topic="start-business" role="tab" aria-selected="false">Starting a Business</button>
+        <div class="mt-3 flex flex-wrap gap-[0.52rem] [&>button]:cursor-pointer [&>button]:rounded-full [&>button]:border [&>button]:border-line [&>button]:bg-surface [&>button]:px-3 [&>button]:py-[0.4rem] [&>button]:text-[0.85rem] [&>button]:font-semibold [&>button]:text-ink [&>button.is-active]:border-transparent [&>button.is-active]:bg-[linear-gradient(180deg,#d2650e,#c2410c)] [&>button.is-active]:text-white" role="tablist" aria-label="Answer topics">
+          <button type="button" class="answer-topic-btn" data-topic="start-business" role="tab" aria-selected="false">Start a Business</button>
           <button type="button" class="answer-topic-btn" data-topic="registrations" role="tab" aria-selected="false">Registrations &amp; Permits</button>
           <button type="button" class="answer-topic-btn" data-topic="compliance" role="tab" aria-selected="false">Compliance &amp; Safety</button>
           <button type="button" class="answer-topic-btn" data-topic="audits" role="tab" aria-selected="false">Canadian Carrier Audits</button>
@@ -119,125 +77,156 @@
       </div>
     </section>
 
-    <section class="section" id="latest-articles">
-      <h2>Latest Articles</h2>
-      <div class="latest-articles-list">
-        <article class="latest-article-card">
-          <img src="../assets/2.1..jpg" alt="Two people reviewing financial records together at an office desk">
-          <div class="latest-article-copy">
-            <p class="answer-topic">Bookkeeping</p>
-            <h3>Monthly Closing: What to Review Before the Next Month</h3>
-            <p>A practical monthly checklist to keep your books accurate and your reports reliable.</p>
-          </div>
-          <div class="latest-article-actions">
-            <a href="answers.html?topic=bookkeeping#all-answers">Read article <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="latest-article-card">
-          <img src="../assets/2.1..jpg" alt="Two people reviewing financial records together at an office desk">
-          <div class="latest-article-copy">
-            <p class="answer-topic">Compliance &amp; Safety</p>
-            <h3>HOS Violations: What They Are and How to Avoid Them</h3>
-            <p>Understanding common violations and keeping your drivers and company protected.</p>
-          </div>
-          <div class="latest-article-actions">
-            <a href="answers.html?topic=compliance#all-answers">Read article <span aria-hidden="true">→</span></a>
+    <section class="w-full px-gutter py-section" id="featured-reading">
+      <h2 class="section-title mb-6">Featured Reading</h2>
+      <div class="grid grid-cols-3 gap-[clamp(1rem,2.5vw,2rem)] max-[860px]:grid-cols-1">
+        <article class="card-box">
+          <a class="group block aspect-video overflow-hidden" href="answers.html?topic=bookkeeping#all-answers">
+            <img class="size-full object-cover transition-transform duration-[180ms] group-hover:scale-[1.04] group-focus-visible:scale-[1.04]" src="../assets/1.3. Hero Page - Article 1.png" alt="Calculator, receipts and a laptop with a spreadsheet on a desk">
+          </a>
+          <div class="px-[1.35rem] pt-5 pb-6">
+            <h3 class="text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Bookkeeping</h3>
+            <p class="mt-[0.65rem] mb-[1.1rem] min-h-[3.1rem] leading-[1.6] text-muted">What should be in<br>your books every month?</p>
+            <a class="font-bold text-accent hover:text-muted hover:underline focus-visible:text-muted focus-visible:underline" href="answers.html?topic=bookkeeping#all-answers">Read article <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <article class="latest-article-card">
-          <img src="../assets/2.1..jpg" alt="Two people reviewing financial records together at an office desk">
-          <div class="latest-article-copy">
-            <p class="answer-topic">U.S. Operations</p>
-            <h3>Cross-Border Requirements: What Carriers Should Know</h3>
-            <p>Key steps and documents you need before crossing into the United States.</p>
-          </div>
-          <div class="latest-article-actions">
-            <a href="answers.html?topic=us-operations#all-answers">Read article <span aria-hidden="true">→</span></a>
+        <article class="card-box">
+          <a class="group block aspect-video overflow-hidden" href="answers.html?topic=ifta#all-answers">
+            <img class="size-full object-cover transition-transform duration-[180ms] group-hover:scale-[1.04] group-focus-visible:scale-[1.04]" src="../assets/5.1.jpg" alt="Semi-truck travelling on a highway">
+          </a>
+          <div class="px-[1.35rem] pt-5 pb-6">
+            <h3 class="text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">IFTA Reporting</h3>
+            <p class="mt-[0.65rem] mb-[1.1rem] min-h-[3.1rem] leading-[1.6] text-muted">IFTA reporting: what records<br>do you actually need?</p>
+            <a class="font-bold text-accent hover:text-muted hover:underline focus-visible:text-muted focus-visible:underline" href="answers.html?topic=ifta#all-answers">Read article <span aria-hidden="true">→</span></a>
           </div>
         </article>
 
-        <article class="latest-article-card">
-          <img src="../assets/2.1..jpg" alt="Two people reviewing financial records together at an office desk">
-          <div class="latest-article-copy">
-            <p class="answer-topic">Canadian Carrier Audits</p>
-            <h3>Preparing for an NSC Audit: What to Have Ready</h3>
-            <p>How to get organized before the audit so the process is smoother for everyone.</p>
-          </div>
-          <div class="latest-article-actions">
-            <a href="answers.html?topic=audits#all-answers">Read article <span aria-hidden="true">→</span></a>
+        <article class="card-box">
+          <a class="group block aspect-video overflow-hidden" href="answers.html?topic=audits#all-answers">
+            <img class="size-full object-cover transition-transform duration-[180ms] group-hover:scale-[1.04] group-focus-visible:scale-[1.04]" src="../assets/3.1.jpg" alt="Advisor reviewing compliance paperwork at an office desk">
+          </a>
+          <div class="px-[1.35rem] pt-5 pb-6">
+            <h3 class="text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Carrier Audits</h3>
+            <p class="mt-[0.65rem] mb-[1.1rem] min-h-[3.1rem] leading-[1.6] text-muted">What triggers a carrier audit -<br>and what gets reviewed?</p>
+            <a class="font-bold text-accent hover:text-muted hover:underline focus-visible:text-muted focus-visible:underline" href="answers.html?topic=audits#all-answers">Read article <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
-      <p class="latest-articles-see-all"><a href="answers.html#all-answers">See all answers <span aria-hidden="true">→</span></a></p>
     </section>
 
-    <section class="section ask-question-section" aria-label="Ask a question">
-      <div class="ask-question-copy">
-        <h2>Can't find what you're looking for?</h2>
-        <p>If you have a question, chances are someone else does too.</p>
+    <section class="w-full px-gutter py-section" id="latest-articles">
+      <h2 class="section-title">Latest Articles</h2>
+      <div class="grid gap-[0.9rem]">
+        <article class="card-box grid grid-cols-[220px_minmax(0,1fr)_auto] items-center gap-x-[1.35rem] gap-y-[1.15rem] py-[0.85rem] pr-[1.1rem] pl-[0.85rem] max-[760px]:grid-cols-1 max-[760px]:p-[0.85rem]">
+          <img class="aspect-video w-[220px] max-w-none rounded-xl object-cover max-[760px]:w-full" src="../assets/2.1..jpg" alt="Team reviewing financial records at an office desk">
+          <div>
+            <p class="mt-0 max-w-[62ch] leading-[1.6] tracking-[0.07em] text-muted uppercase">Bookkeeping</p>
+            <h3 class="mt-[0.2rem] mb-[0.35rem] text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Monthly Closing: What to Review Before the Next Month</h3>
+            <p class="mt-0 max-w-[62ch] leading-[1.6] text-muted">A practical monthly checklist to keep your books accurate and your reports reliable.</p>
+          </div>
+          <div>
+            <a class="font-bold whitespace-nowrap text-accent max-[760px]:whitespace-normal" href="answers.html?topic=bookkeeping#all-answers">Read article <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card-box grid grid-cols-[220px_minmax(0,1fr)_auto] items-center gap-x-[1.35rem] gap-y-[1.15rem] py-[0.85rem] pr-[1.1rem] pl-[0.85rem] max-[760px]:grid-cols-1 max-[760px]:p-[0.85rem]">
+          <img class="aspect-video w-[220px] max-w-none rounded-xl object-cover max-[760px]:w-full" src="../assets/5.2. Photos US Operations_Compliance.png" alt="Officer inspecting a semi-truck at the roadside">
+          <div>
+            <p class="mt-0 max-w-[62ch] leading-[1.6] tracking-[0.07em] text-muted uppercase">Compliance &amp; Safety</p>
+            <h3 class="mt-[0.2rem] mb-[0.35rem] text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">HOS Violations: What They Are and How to Avoid Them</h3>
+            <p class="mt-0 max-w-[62ch] leading-[1.6] text-muted">Understanding common violations and keeping your drivers and company protected.</p>
+          </div>
+          <div>
+            <a class="font-bold whitespace-nowrap text-accent max-[760px]:whitespace-normal" href="answers.html?topic=compliance#all-answers">Read article <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card-box grid grid-cols-[220px_minmax(0,1fr)_auto] items-center gap-x-[1.35rem] gap-y-[1.15rem] py-[0.85rem] pr-[1.1rem] pl-[0.85rem] max-[760px]:grid-cols-1 max-[760px]:p-[0.85rem]">
+          <img class="aspect-video w-[220px] max-w-none rounded-xl object-cover max-[760px]:w-full" src="../assets/7.1..png" alt="Semi-truck on a wet highway through the mountains">
+          <div>
+            <p class="mt-0 max-w-[62ch] leading-[1.6] tracking-[0.07em] text-muted uppercase">U.S. Operations</p>
+            <h3 class="mt-[0.2rem] mb-[0.35rem] text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Cross-Border Requirements: What Carriers Should Know</h3>
+            <p class="mt-0 max-w-[62ch] leading-[1.6] text-muted">Key steps and documents you need before crossing into the United States.</p>
+          </div>
+          <div>
+            <a class="font-bold whitespace-nowrap text-accent max-[760px]:whitespace-normal" href="answers.html?topic=us-operations#all-answers">Read article <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <article class="card-box grid grid-cols-[220px_minmax(0,1fr)_auto] items-center gap-x-[1.35rem] gap-y-[1.15rem] py-[0.85rem] pr-[1.1rem] pl-[0.85rem] max-[760px]:grid-cols-1 max-[760px]:p-[0.85rem]">
+          <img class="aspect-video w-[220px] max-w-none rounded-xl object-cover max-[760px]:w-full" src="../assets/6.1.png" alt="Two people reviewing paperwork at an office desk">
+          <div>
+            <p class="mt-0 max-w-[62ch] leading-[1.6] tracking-[0.07em] text-muted uppercase">Canadian Carrier Audits</p>
+            <h3 class="mt-[0.2rem] mb-[0.35rem] text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Preparing for an NSC Audit: What to Have Ready</h3>
+            <p class="mt-0 max-w-[62ch] leading-[1.6] text-muted">How to get organized before the audit so the process is smoother for everyone.</p>
+          </div>
+          <div>
+            <a class="font-bold whitespace-nowrap text-accent max-[760px]:whitespace-normal" href="answers.html?topic=audits#all-answers">Read article <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
       </div>
-      <a class="btn" href="mailto:contact@flowfreight.ca?subject=Ask%20a%20Question">Ask a Question</a>
+      <p class="mt-[0.7rem] leading-[1.6]"><a class="underline" href="answers.html#all-answers">See all answers <span aria-hidden="true">→</span></a></p>
     </section>
 
-    <section class="section" id="pricing">
-      <h2>Every File Carries<br>Its Own History.</h2>
-      <p>The request tells us what needs to be done.<br>The records tell us where to begin.</p>
+    <section class="w-full px-gutter pb-section text-center" id="pricing">
+      <h2 class="section-title">Every File Carries<br>Its Own History.</h2>
+      <p class="mt-[0.7rem] leading-[1.6]">The request tells us what needs to be done.<br>The records tell us where to begin.</p>
     </section>
 
     <!-- Archived answer containers retained for possible future use. -->
     <div id="archived-answer-containers" hidden>
-      <section class="section" id="featured-answers">
-        <h2>Featured Answers</h2>
+      <section class="w-full px-gutter py-section" id="featured-answers">
+        <h2 class="section-title">Featured Answers</h2>
         <div class="answer-grid" id="answers-featured"></div>
       </section>
 
-      <section class="section" id="recent-answers">
-        <h2>Recent Answers</h2>
+      <section class="w-full px-gutter py-section" id="recent-answers">
+        <h2 class="section-title">Recent Answers</h2>
         <div class="answer-grid" id="answers-recent"></div>
       </section>
 
-      <section class="section" id="all-answers">
-        <h2>See All Answers</h2>
-        <p id="answers-results-summary">Showing selected answers.</p>
+      <section class="w-full px-gutter py-section" id="all-answers">
+        <h2 class="section-title">See All Answers</h2>
+        <p class="mt-[0.7rem] leading-[1.6]" id="answers-results-summary">Showing selected answers.</p>
         <div class="answer-grid" id="answers-results"></div>
-        <p><button id="answers-see-all" type="button" class="btn btn-ghost">Show More Answers</button></p>
+        <p class="mt-[0.7rem] leading-[1.6]"><button id="answers-see-all" type="button" class="btn-ghost">Show More Answers</button></p>
       </section>
 
-      <section class="section" id="contact-us">
-        <h2>Contact Us</h2>
-        <p>Need an answer reviewed against your exact operation and filing period? Send us your situation and route details.</p>
-        <p><a class="btn" href="mailto:contact@flowfreight.ca?subject=Carrier%20Question">Ask FlowFreight</a></p>
+      <section class="w-full px-gutter py-section" id="contact-us">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="mt-[0.7rem] leading-[1.6]">Need an answer reviewed against your exact operation and filing period? Send us your situation and route details.</p>
+        <p class="mt-[0.7rem] leading-[1.6]"><a class="btn-action" href="mailto:contact@flowfreight.ca?subject=Carrier%20Question">Ask FlowFreight</a></p>
       </section>
     </div>
 
-    <footer class="site-footer" aria-label="Site footer">
-      <div class="footer-inner">
-        <div class="footer-brand-col">
-          <a class="footer-brand" href="index.html" aria-label="FlowFreight home">
-            <span class="brand-logo" aria-hidden="true">
+    <footer class="site-footer w-full border-t border-[rgba(246,243,238,0.1)] bg-[#05060a] px-gutter pt-section pb-[calc(var(--spacing-section)*0.75)] text-[#d9d3cb]" aria-label="Site footer">
+      <div class="grid grid-cols-[1.25fr_2fr] items-start gap-10 max-[981px]:grid-cols-1">
+        <div class="flex flex-col gap-3">
+          <a class="inline-flex items-center gap-[0.6rem]" href="index.html" aria-label="FlowFreight home">
+            <span class="grid size-[42px] place-items-center overflow-hidden" aria-hidden="true">
               <img
                 src="../assets/uploads/light logo.png"
                 data-logo-light="../assets/uploads/light logo.png"
                 data-logo-dark="../assets/uploads/dark logo.png"
                 alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
               >
             </span>
-            <span class="brand-name">FlowFreight</span>
+            <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap text-[#f6f3ee]">FlowFreight</span>
           </a>
-          <p class="footer-tagline">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p>
-          <div class="footer-social-links">
-            <a class="social-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="FlowFreight on LinkedIn">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <p class="text-[0.85rem] leading-[1.45]">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p>
+          <div class="mt-[0.35rem] flex items-center gap-2">
+            <a class="inline-flex size-[34px] items-center justify-center rounded-full border border-[rgba(246,243,238,0.16)] text-[#f6f3ee] outline-none transition duration-150 hover:-translate-y-0.5 hover:bg-[rgba(255,122,26,0.12)] hover:text-[#ffb068] focus-visible:bg-[rgba(255,122,26,0.12)] focus-visible:text-[#ffb068]" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="FlowFreight on LinkedIn">
+              <svg viewBox="0 0 24 24" class="size-[18px] fill-current" width="20" height="20" aria-hidden="true" focusable="false">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
               </svg>
             </a>
           </div>
         </div>
 
-        <div class="footer-nav-cols">
-          <div class="footer-col">
+        <div class="grid grid-cols-4 gap-5 max-[981px]:grid-cols-2 max-[981px]:gap-6 max-[601px]:grid-cols-1">
+          <div class="footer-column">
             <h3>Services</h3>
             <ul>
               <li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li>
@@ -245,7 +234,7 @@
             </ul>
           </div>
 
-          <div class="footer-col">
+          <div class="footer-column">
             <h3>Company</h3>
             <ul>
               <li><a href="index.html#top">About FlowFreight</a></li>
@@ -253,14 +242,14 @@
             </ul>
           </div>
 
-          <div class="footer-col">
+          <div class="footer-column">
             <h3>Resources</h3>
             <ul>
               <li><a href="answers.html">Answers</a></li>
             </ul>
           </div>
 
-          <div class="footer-col" id="contact">
+          <div class="footer-column" id="contact">
             <h3>Contact</h3>
             <address>
               <a href="tel:+17809371373">(780) 937 1373</a>
@@ -271,11 +260,11 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <p class="footer-copyright">&copy; 2026 FlowFreight, All rights reserved.</p>
-        <div class="footer-legal-links">
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(246,243,238,0.12)] pt-5 text-[0.85rem] leading-[1.45]">
+        <p class="leading-[1.45]">&copy; 2026 FlowFreight, All rights reserved.</p>
+        <div class="flex items-center gap-2 [&>a]:text-[0.88rem] [&>a:hover]:text-[#ffb068] [&>a:hover]:underline [&>a:focus-visible]:text-[#ffb068]">
           <a href="privacy.html">Privacy Policy</a>
-          <span class="footer-legal-divider" aria-hidden="true">|</span>
+          <span class="text-line" aria-hidden="true">|</span>
           <a href="#terms">Terms of Service</a>
         </div>
       </div>

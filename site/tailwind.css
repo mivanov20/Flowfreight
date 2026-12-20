@@ -1,0 +1,537 @@
+/* Tailwind styles shared by every page. */
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Dark is the default look; light keeps the same layout with warm surfaces. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --line: rgba(246, 243, 238, 0.14);
+  --bg: #07090e;
+  --surface: #12161f;
+  --panel: #10141c;
+  --ink: #f6f3ee;
+  --muted: #c8c2b8;
+  --gold: #ff7a1a;
+  --header-surface: rgba(7, 9, 14, 0.88);
+  --toggle-hover: rgba(255, 122, 26, 0.16);
+  --orange-text: #ffb068;
+  --nav-track: rgba(255, 255, 255, 0.04);
+  --card-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  --page-glow: radial-gradient(920px 480px at 100% -8%, rgba(255, 122, 26, 0.16), transparent 58%),
+    radial-gradient(680px 380px at -10% 22%, rgba(255, 122, 26, 0.08), transparent 54%);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --line: rgba(23, 20, 15, 0.14);
+  --bg: #f4f1eb;
+  --surface: #ffffff;
+  --panel: #fffdf9;
+  --ink: #17140f;
+  --muted: #4f4a43;
+  --gold: #c2410c;
+  --header-surface: rgba(255, 252, 248, 0.92);
+  --toggle-hover: #fff1e6;
+  --orange-text: #9a3412;
+  --nav-track: rgba(23, 20, 15, 0.04);
+  --card-shadow: 0 16px 36px rgba(23, 20, 15, 0.08);
+  --page-glow: radial-gradient(920px 480px at 100% -8%, rgba(194, 65, 12, 0.09), transparent 58%),
+    radial-gradient(640px 360px at -8% 16%, rgba(194, 65, 12, 0.05), transparent 52%);
+}
+
+@theme inline {
+  --font-sans: Manrope, "Segoe UI", sans-serif;
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-header: var(--header-surface);
+  --color-hover: var(--toggle-hover);
+  --color-accent: var(--orange-text);
+  --color-nav-track: var(--nav-track);
+  --shadow-card: var(--card-shadow);
+  --spacing-section: clamp(1.25rem, 0.4rem + 1.6vw, 2.25rem);
+  --spacing-stack: clamp(1.25rem, 0.6rem + 1vw, 2rem);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--page-glow), var(--bg);
+    color: var(--ink);
+    line-height: normal;
+  }
+}
+
+/* Side padding that lines page sections up with the header. */
+@utility px-gutter {
+  padding-inline: max(1.25rem, calc((100% - min(1320px, 94vw)) / 2));
+}
+
+@utility nav-link {
+  @apply rounded-full border border-transparent px-[0.74rem] py-[0.38rem] text-[0.82rem] leading-[1.3] font-[650] tracking-[-0.01em] text-ink outline-none hover:bg-hover focus-visible:bg-hover;
+}
+
+@utility btn-action {
+  @apply inline-block rounded-full bg-[linear-gradient(180deg,#d2650e,#c2410c)] px-[1.28rem] py-[0.78rem] text-[0.9rem] leading-[1.2] font-[750] text-white shadow-[0_10px_24px_rgba(194,65,12,0.4),0_0_0_1px_rgba(255,176,104,0.28)] transition duration-[140ms] hover:-translate-y-px hover:brightness-105 hover:shadow-[0_0_0_1px_rgba(255,196,140,0.55),0_14px_32px_rgba(255,122,26,0.42)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+}
+
+@utility section-title {
+  @apply text-[clamp(1.4rem,3.2vw,2.2rem)] leading-[1.2] font-extrabold tracking-[-0.04em];
+}
+
+@utility card-box {
+  @apply relative overflow-hidden rounded-[18px] border border-line bg-surface shadow-card before:absolute before:inset-x-[1.1rem] before:top-0 before:h-0.5 before:rounded-full before:bg-[linear-gradient(90deg,#ff7a1a,rgba(255,122,26,0))] before:content-[''];
+}
+
+@utility card-panel {
+  @apply card-box px-5 pt-[1.2rem] pb-[1.3rem];
+}
+
+@utility service-card {
+  @apply card-panel;
+  h3 {
+    @apply mb-[0.45rem] text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em] text-ink;
+  }
+  p {
+    @apply mt-[0.2rem] leading-[1.6] text-muted;
+  }
+  ul {
+    @apply grid gap-[0.35rem];
+  }
+  li {
+    @apply relative pl-4 text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-bold before:text-gold before:content-['•'];
+  }
+}
+
+@utility footer-column {
+  h3 {
+    @apply mb-3 text-[0.92rem] leading-[1.3] font-extrabold tracking-[0.05em] text-[#ffb068];
+  }
+  ul {
+    @apply grid gap-[0.45rem];
+  }
+  address {
+    @apply grid gap-[0.35rem] not-italic;
+  }
+  li,
+  a,
+  address {
+    @apply text-[0.88rem] leading-[1.45];
+  }
+  a:hover,
+  a:focus-visible {
+    @apply text-[#ffb068] underline;
+  }
+}
+
+
+/* One row of the pricing sheet: title, included services, then the price column. */
+@utility pricing-row {
+  display: grid;
+  grid-template-columns: minmax(12.5rem, 16rem) minmax(0, 1fr) 12.5rem;
+  column-gap: 2.75rem;
+  align-items: start;
+  padding: 2rem 1.65rem;
+
+  &:not(:first-child) {
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    position: relative;
+    padding-top: 0.75rem;
+    color: var(--ink);
+    font-size: clamp(1.35rem, 1.6vw, 1.6rem);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2.5rem;
+      height: 0.22rem;
+      border-radius: 99px;
+      background: var(--gold);
+    }
+  }
+
+  .pricing-details,
+  .pricing-cost {
+    padding-top: 0.75rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  li {
+    position: relative;
+    padding-left: 0.9rem;
+    color: var(--muted);
+    font-size: clamp(1.35rem, 1.6vw, 1.6rem);
+    line-height: 1.3;
+    font-weight: 700;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.55em;
+      left: 0;
+      width: 0.28rem;
+      height: 0.28rem;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: 0.55;
+    }
+  }
+
+  .pricing-detail-prices li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .pricing-package + .pricing-package {
+    margin-top: 2rem;
+  }
+
+  .pricing-package h3 {
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+    font-size: clamp(1.35rem, 1.6vw, 1.6rem);
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+
+    span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+  }
+
+  .pricing-cost {
+    display: flex;
+    align-self: stretch;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+    padding-left: 2rem;
+    border-left: 1px solid var(--line);
+    text-align: right;
+    color: var(--muted);
+
+    span,
+    small {
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    > span {
+      font-size: 1.12rem;
+      font-weight: 500;
+    }
+
+    strong {
+      color: var(--orange-text);
+      font-size: clamp(1.35rem, 1.6vw, 1.6rem);
+      line-height: 1.3;
+      font-weight: 700;
+
+      small {
+        display: block;
+        margin-top: 0.35rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.35;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .pricing-cost-stack {
+    gap: 1.65rem;
+    width: 100%;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+      width: 100%;
+      text-align: right;
+    }
+  }
+
+  &.bookkeeping-row {
+    grid-template-rows: auto auto;
+    row-gap: 2rem;
+
+    .pricing-details {
+      grid-row: 1 / 3;
+      grid-column: 2;
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 2rem;
+    }
+
+    .pricing-cost {
+      grid-row: 1 / 3;
+      grid-column: 3;
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 2rem;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .pricing-package + .pricing-package {
+      margin-top: 0;
+    }
+
+    .pricing-cost strong {
+      display: block;
+      margin-top: 0.2rem;
+
+    }
+  }
+
+  @media (min-width: 701px) {
+    /* Level the first service with the first price, below its "Starting at" label. */
+    &.labeled-row .pricing-details {
+      padding-top: 2.66rem;
+    }
+
+    /* One price per service: both columns share the same five rows. */
+    &.paired-row {
+      grid-template-rows: repeat(5, auto);
+      row-gap: 1.25rem;
+
+      h2,
+      .pricing-details,
+      .pricing-cost {
+        grid-row: 1 / -1;
+      }
+
+      .pricing-details,
+      .pricing-details ul,
+      .pricing-cost {
+        display: grid;
+        grid-template-rows: subgrid;
+        gap: 1.25rem 0;
+        align-items: stretch;
+      }
+
+      .pricing-details ul {
+        grid-row: 1 / -1;
+      }
+    }
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+    row-gap: 1.15rem;
+    padding: 1.7rem 1.15rem;
+
+    .pricing-detail-prices li {
+      display: block;
+    }
+
+    .pricing-cost {
+      align-items: flex-start;
+      text-align: left;
+      padding-top: 1.35rem;
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+
+    .pricing-cost-stack {
+      gap: 1.45rem;
+
+      > div {
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+
+    &.bookkeeping-row {
+      grid-template-rows: none;
+      row-gap: 0;
+
+      .pricing-details {
+        grid-row: auto;
+        grid-column: 1;
+        grid-template-rows: none;
+        row-gap: 2rem;
+      }
+
+      .pricing-cost {
+        grid-row: auto;
+        grid-column: 1;
+        display: flex;
+        grid-template-rows: none;
+        row-gap: 0;
+      }
+    }
+  }
+}
+
+/* Archived answer cards. app.js fills them in; the block is hidden for now. */
+@utility answer-grid {
+  @apply mt-[0.8rem] grid grid-cols-2 gap-[0.72rem] max-[980px]:grid-cols-1;
+}
+
+@utility answer-card {
+  @apply relative rounded-[18px] border border-line bg-surface px-0 py-4 shadow-card;
+
+  h3 {
+    @apply mt-1 text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em];
+  }
+
+  p {
+    @apply mt-[0.7rem] leading-[1.6];
+  }
+
+  .answer-topic {
+    @apply mt-0 tracking-[0.07em] text-accent uppercase;
+  }
+
+  .answer-conditions {
+    @apply mt-[0.55rem];
+  }
+
+  .answer-related {
+    @apply mt-[0.65rem];
+  }
+
+  .answer-related-link {
+    @apply mt-[0.2rem] mr-[0.35rem] cursor-pointer rounded-md px-[0.3rem] py-[0.1rem] text-accent underline;
+  }
+}
+
+/* Side padding measured from the viewport, for content that sits inside a full-bleed hero. */
+@utility pl-gutter-vw {
+  padding-left: max(1.25rem, calc((100vw - min(1320px, 94vw)) / 2));
+}
+
+@utility px-gutter-vw {
+  padding-inline: max(1.25rem, calc((100vw - min(1320px, 94vw)) / 2));
+}
+
+@utility ml-gutter-vw {
+  margin-left: max(1.25rem, calc((100vw - min(1320px, 94vw)) / 2));
+}
+
+@utility eyebrow {
+  @apply inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-[rgba(246,243,238,0.16)] bg-[rgba(7,9,14,0.45)] py-[0.38rem] pr-[0.85rem] pl-[0.7rem] text-base leading-[1.6] font-normal tracking-[0.12em] text-[#ffb068] uppercase backdrop-blur-[10px] before:size-[0.45rem] before:flex-none before:rounded-full before:bg-[#ff7a1a] before:shadow-[0_0_10px_rgba(255,122,26,0.85)] before:content-[''] in-data-[theme=light]:border-[rgba(154,52,18,0.28)] in-data-[theme=light]:bg-[rgba(255,247,237,0.88)] in-data-[theme=light]:text-[#9a3412];
+}
+
+@utility btn-ghost {
+  @apply inline-block rounded-full border border-[rgba(246,243,238,0.28)] bg-[rgba(7,9,14,0.45)] px-[1.28rem] py-[0.78rem] text-[0.9rem] leading-[1.2] font-[750] text-[#f6f3ee] transition duration-[140ms] hover:-translate-y-px hover:border-gold hover:bg-[rgba(255,122,26,0.12)] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold in-data-[theme=light]:border-[rgba(23,20,15,0.18)] in-data-[theme=light]:bg-white in-data-[theme=light]:text-[#17140f];
+}
+
+/* app.js adds these classes so sections fade in as they are scrolled to. */
+@layer components {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 560ms, transform 560ms;
+  }
+
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/* Photo layer for hero banners: the whole picture is always visible (contain),
+   and a blurred copy of the same photo fills any leftover space. */
+@utility hero-photo {
+  @apply absolute inset-0 z-0 overflow-hidden bg-[#07090e];
+
+  > img {
+    @apply absolute inset-0 size-full;
+  }
+
+  > img[aria-hidden='true'] {
+    @apply scale-110 object-cover blur-2xl brightness-[0.55];
+  }
+
+  > img:not([aria-hidden='true']) {
+    @apply object-contain;
+  }
+}
+
+/* From Uiverse.io by Yaya12085 - https://uiverse.io/Yaya12085/bright-dolphin-91
+   MIT License, Copyright (c) Yaya12085 (Yaya Mohamed)
+   The light/dark switch, at about 37% of the original size so it fits the header. Checked means dark. */
+@layer components {
+  .dolphin-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 44px;
+    height: 22px;
+    border-radius: 11px;
+    background-color: #000000;
+    box-shadow: inset 0 0 3px 1px rgba(255, 255, 255, 0.18), inset 0 0 8px 1px rgba(0, 0, 0, 0.488),
+      4px 7px 11px rgba(0, 0, 0, 0.096), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: transform 0.4s;
+  }
+
+  .dolphin-switch:hover {
+    transform: perspective(60px) rotateX(5deg) rotateY(-5deg);
+  }
+
+  .dolphin-switch[aria-checked="true"]:hover {
+    transform: perspective(60px) rotateX(-5deg) rotateY(5deg);
+  }
+
+  .dolphin-switch::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #000000;
+    background-image: linear-gradient(130deg, #757272 10%, #ffffff 11%, #726f6f 62%);
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 3px 3px 4px rgba(0, 0, 0, 0.3);
+    transition: 0.4s;
+  }
+
+  .dolphin-switch[aria-checked="true"]::before {
+    left: 26px;
+    background-image: linear-gradient(315deg, #8a8a8a 0%, #f4f4f4 70%);
+  }
+}

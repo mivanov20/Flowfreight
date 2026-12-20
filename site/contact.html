@@ -4,95 +4,97 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Contact FlowFreight for bookkeeping, tax, compliance, and U.S. operations support for trucking companies.">
-  <link rel="stylesheet" href="site.css">
+  <title>FlowFreight | Contact Us</title>
+  <link rel="stylesheet" href="tailwind.css">
   <script src="app.js" type="module"></script>
   <script src="contact-form.js" type="module"></script>
-  <title>FlowFreight | Contact Us</title>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body class="font-sans">
+  <a class="skip-link underline absolute top-0 -left-[10000px] z-1000 bg-[#111] px-[0.85rem] py-[0.6rem] text-white focus:top-4 focus:left-4" href="#main-content">Skip to main content</a>
 
-  <header class="site-header" aria-label="Primary navigation">
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="FlowFreight home">
-        <span class="brand-logo" aria-hidden="true">
-          <img src="../assets/uploads/light logo.png" data-logo-light="../assets/uploads/light logo.png" data-logo-dark="../assets/uploads/dark logo.png" alt="">
+  <header class="site-header sticky top-0 z-100 border-b border-line bg-header shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-[18px]" aria-label="Primary navigation">
+    <div class="relative mx-auto flex min-h-[4.8rem] w-[min(1320px,94vw)] items-center justify-between gap-[0.8rem] max-[1181px]:flex-wrap max-[861px]:py-[0.6rem]">
+      <a class="inline-flex items-center gap-[0.55rem]" href="index.html" aria-label="FlowFreight home">
+        <span class="grid size-12 place-items-center overflow-hidden" aria-hidden="true">
+          <img
+            src="../assets/uploads/light logo.png"
+            data-logo-light="../assets/uploads/light logo.png"
+            data-logo-dark="../assets/uploads/dark logo.png"
+            alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
+          >
         </span>
-        <span class="brand-name">FlowFreight</span>
+        <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap">FlowFreight</span>
       </a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a>
-        <a href="compliance.html">Compliance Services</a>
-        <a href="start-business.html">Start a Business</a>
-        <a href="us-operations.html">U.S. Operations</a>
-        <a href="answers.html">Answers</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="contact.html" aria-current="page">Contact Us</a>
+      <nav class="flex flex-wrap items-center gap-[0.12rem] rounded-full border border-line bg-nav-track p-[0.22rem] max-[1181px]:order-3 max-[1181px]:flex-[1_0_100%] max-[1181px]:rounded-[18px]">
+        <a href="index.html" class="nav-link">Home</a>
+        <a class="nav-link" href="bookkeeping-tax.html">Bookkeeping & Tax</a>
+        <a class="nav-link" href="compliance.html">Compliance Services</a>
+        <a class="nav-link" href="start-business.html">Start a Business</a>
+        <a class="nav-link" href="us-operations.html">U.S. Operations</a>
+        <a class="nav-link" href="answers.html">Answers</a>
+        <a class="nav-link" href="pricing.html">Pricing</a>
+        <a aria-current="page" class="nav-link bg-[linear-gradient(180deg,#d2650e,#c2410c)] text-[0.9rem]! leading-[1.2]! font-[750]! text-white! shadow-[0_8px_20px_rgba(194,65,12,0.38)] hover:bg-[#b45309] hover:bg-none hover:shadow-[0_0_0_1px_rgba(255,176,104,0.45),0_10px_26px_rgba(255,122,26,0.4)]" href="contact.html">Contact Us</a>
       </nav>
-      <div class="menu-wrap">
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="theme-popup" aria-expanded="false">
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-        </button>
-        <div class="theme-popup" id="theme-popup">
-          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark Mode</button>
-        </div>
+      <div class="relative inline-flex items-center max-[1181px]:ml-auto">
+        <button class="theme-toggle dolphin-switch outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch light or dark mode"></button>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="page-content">
-    <section class="contact-page-hero" id="top">
-      <img class="contact-page-hero-photo" src="../assets/7.1..png" alt="White semi-truck on a wet mountain highway">
-      <div class="contact-page-copy">
-        <p class="eyebrow">FlowFreight</p>
-        <h1>Contact Us</h1>
-        <p>Bookkeeping, tax, compliance, and U.S. operations support for trucking companies.</p>
+  <main id="main-content" class="page-content grid w-full">
+    <section class="relative isolate grid min-h-[clamp(380px,calc(100vw/3),70svh)] w-full place-items-center overflow-hidden bg-[#07090e] px-gutter py-16 text-center text-[#f6f3ee] max-[900px]:block max-[900px]:min-h-0 max-[900px]:p-0 max-[900px]:before:hidden before:pointer-events-none before:absolute before:inset-0 before:z-1 before:bg-[linear-gradient(180deg,rgba(7,9,14,0.62),rgba(7,9,14,0.48)_42%,rgba(7,9,14,0.74))] before:content-['']" id="top">
+      <div class="hero-photo max-[900px]:relative max-[900px]:inset-auto max-[900px]:aspect-[2172/724] max-[900px]:w-full">
+        <img src="../assets/7.1..png" alt="" aria-hidden="true">
+        <img src="../assets/7.1..png" alt="White semi-truck on a wet mountain highway">
+      </div>
+      <div class="relative z-2 w-[min(700px,100%)] max-[900px]:mx-auto max-[900px]:px-gutter max-[900px]:py-10">
+        <p class="eyebrow mx-auto text-[#ffb068]!">FlowFreight</p>
+        <h1 class="mt-[0.35rem] mb-4 text-[clamp(1.6rem,4.2vw,2.85rem)] leading-[1.15] font-[760] tracking-[-0.04em]">Contact Us</h1>
+        <p class="mx-auto max-w-[34rem] leading-[1.6]">Bookkeeping, tax, compliance, and U.S. operations support for trucking companies.</p>
       </div>
     </section>
 
-    <section class="section contact-details-section" aria-labelledby="contact-details-title">
-      <div class="contact-details-copy">
+    <section class="grid w-full grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)] items-center gap-[clamp(2rem,7vw,7rem)] px-gutter py-section" aria-labelledby="contact-details-title">
+      <div>
         <p class="eyebrow">Let’s talk about your operation</p>
-        <h2 id="contact-details-title">We’re here to help.</h2>
-        <p>Reach out to discuss your questions, your next filing, or the requirements for your trucking operation.</p>
+        <h2 class="section-title mt-[0.55rem] mb-4" id="contact-details-title">We’re here to help.</h2>
+        <p class="max-w-[34rem] leading-[1.6] text-muted">Reach out to discuss your questions, your next filing, or the requirements for your trucking operation.</p>
       </div>
-      <div class="contact-details-card">
-        <h3>Get in touch</h3>
-        <address>
+      <div class="card-panel [&_a]:font-bold [&_a]:text-ink [&_a]:no-underline [&_a:focus-visible]:text-accent [&_a:focus-visible]:underline [&_a:hover]:text-accent [&_a:hover]:underline">
+        <h3 class="mb-[1.2rem] text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Get in touch</h3>
+        <address class="grid gap-[0.8rem] leading-[1.5] not-italic">
           <a href="tel:+17809371373">(780) 937 1373</a>
           <a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a>
           <span>8812 217st NW<br>Edmonton, AB T5T 4R4</span>
         </address>
       </div>
     </section>
-      <section class="section consult-section" aria-labelledby="consult-title">
-      <div class="consult-copy">
+      <section class="grid w-full grid-cols-[minmax(0,0.9fr)_minmax(300px,1.1fr)] items-start gap-[clamp(2rem,6vw,6rem)] px-gutter py-[clamp(3rem,6vw,5rem)] max-[860px]:grid-cols-1" aria-labelledby="consult-title">
+      <div>
         <p class="eyebrow">Request a consultation</p>
-        <h2 id="consult-title">Tell us about your operation.</h2>
-        <p>Share a few details and we will get back to you with the next step.</p>
+        <h2 class="section-title mt-[0.55rem] mb-4" id="consult-title">Tell us about your operation.</h2>
+        <p class="leading-[1.6] text-muted">Share a few details and we will get back to you with the next step.</p>
       </div>
-      <form class="consult-form" action="https://formsubmit.co/contact@flowfreight.ca" method="POST">
+      <form class="consult-form grid grid-cols-2 gap-4 rounded-[18px] border border-line bg-panel p-[clamp(1.5rem,3.5vw,2.5rem)] max-[860px]:grid-cols-1 [&_input:not([type=hidden])]:w-full [&_input:not([type=hidden])]:rounded-lg [&_input:not([type=hidden])]:border [&_input:not([type=hidden])]:border-line [&_input:not([type=hidden])]:bg-surface [&_input:not([type=hidden])]:px-[0.7rem] [&_input:not([type=hidden])]:py-[0.65rem] [&_input:not([type=hidden])]:font-normal [&_input:not([type=hidden])]:text-ink [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-line [&_select]:bg-surface [&_select]:px-[0.7rem] [&_select]:py-[0.65rem] [&_select]:font-normal [&_select]:text-ink [&_textarea]:w-full [&_textarea]:rounded-lg [&_textarea]:border [&_textarea]:border-line [&_textarea]:bg-surface [&_textarea]:px-[0.7rem] [&_textarea]:py-[0.65rem] [&_textarea]:font-normal [&_textarea]:text-ink [&_input:focus-visible]:outline-3 [&_input:focus-visible]:outline-offset-2 [&_input:focus-visible]:outline-gold [&_select:focus-visible]:outline-3 [&_select:focus-visible]:outline-offset-2 [&_select:focus-visible]:outline-gold [&_textarea:focus-visible]:outline-3 [&_textarea:focus-visible]:outline-offset-2 [&_textarea:focus-visible]:outline-gold" action="https://formsubmit.co/contact@flowfreight.ca" method="POST">
         <input type="hidden" name="_subject" value="New consultation request - FlowFreight website">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="thank-you.html">
-        <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="text" name="_honey" class="pointer-events-none fixed top-0 -left-[10000px] size-px border-0 p-0 opacity-0" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <label for="cf-name">Name
+        <label for="cf-name" class="grid gap-[0.4rem] text-[0.95rem] font-bold">Name
           <input id="cf-name" type="text" name="name" autocomplete="name" required>
         </label>
-        <label for="cf-company">Company
+        <label for="cf-company" class="grid gap-[0.4rem] text-[0.95rem] font-bold">Company
           <input id="cf-company" type="text" name="company" autocomplete="organization" required>
         </label>
-        <label for="cf-email">Email
+        <label for="cf-email" class="grid gap-[0.4rem] text-[0.95rem] font-bold">Email
           <input id="cf-email" type="email" name="email" autocomplete="email" spellcheck="false" required>
         </label>
-        <label for="cf-phone">Phone
+        <label for="cf-phone" class="grid gap-[0.4rem] text-[0.95rem] font-bold">Phone
           <input id="cf-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
         </label>
-        <label for="cf-concern" class="consult-wide">What do you need help with?
+        <label for="cf-concern" class="col-span-full grid gap-[0.4rem] text-[0.95rem] font-bold">What do you need help with?
           <select id="cf-concern" name="concern" required>
             <option value="">Select one option</option>
             <option>Bookkeeping</option>
@@ -104,38 +106,79 @@
             <option>Something else</option>
           </select>
         </label>
-        <label for="cf-message" class="consult-wide">Anything else we should know? (optional)
+        <label for="cf-message" class="col-span-full grid gap-[0.4rem] text-[0.95rem] font-bold">Anything else we should know? (optional)
           <textarea id="cf-message" name="message" rows="4"></textarea>
         </label>
-        <div class="consult-actions consult-wide">
-          <button class="btn" type="submit">Send Request</button>
-          <p class="consult-status" role="status" aria-live="polite"></p>
+        <div class="col-span-full flex flex-wrap items-center gap-[0.9rem]">
+          <button class="btn-action cursor-pointer disabled:cursor-default disabled:opacity-65" type="submit">Send Request</button>
+          <p class="consult-status mt-0 leading-[1.6] text-muted" role="status" aria-live="polite"></p>
         </div>
-        <p class="consult-wide consult-note">See our <a href="privacy.html">Privacy Policy</a> for how we use your details.</p>
+        <p class="col-span-full mt-0 leading-[1.6] text-muted [&_a]:text-accent [&_a]:underline">See our <a href="privacy.html">Privacy Policy</a> for how we use your details.</p>
       </form>
     </section>
   </main>
 
-  <footer class="site-footer" aria-label="Site footer">
-    <div class="footer-inner">
-      <div class="footer-brand-col">
-        <a class="footer-brand" href="index.html" aria-label="FlowFreight home">
-          <span class="brand-logo" aria-hidden="true"><img src="../assets/uploads/light logo.png" data-logo-light="../assets/uploads/light logo.png" data-logo-dark="../assets/uploads/dark logo.png" alt=""></span>
-          <span class="brand-name">FlowFreight</span>
-        </a>
-        <p class="footer-tagline">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p>
+  <footer class="site-footer w-full border-t border-[rgba(246,243,238,0.1)] bg-[#05060a] px-gutter pt-section pb-[calc(var(--spacing-section)*0.75)] text-[#d9d3cb]" aria-label="Site footer">
+      <div class="grid grid-cols-[1.25fr_2fr] items-start gap-10 max-[981px]:grid-cols-1">
+        <div class="flex flex-col gap-3">
+          <a class="inline-flex items-center gap-[0.6rem]" href="index.html" aria-label="FlowFreight home">
+            <span class="grid size-[42px] place-items-center overflow-hidden" aria-hidden="true">
+              <img
+                src="../assets/uploads/light logo.png"
+                data-logo-light="../assets/uploads/light logo.png"
+                data-logo-dark="../assets/uploads/dark logo.png"
+                alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
+              >
+            </span>
+            <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap text-[#f6f3ee]">FlowFreight</span>
+          </a>
+          <p class="text-[0.85rem] leading-[1.45]">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-5 max-[981px]:grid-cols-2 max-[981px]:gap-6 max-[601px]:grid-cols-1">
+          <div class="footer-column">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li>
+              <li><a href="compliance.html">Compliance Services</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="index.html#top">About FlowFreight</a></li>
+              <li><a href="contact.html">Contact us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="answers.html">Answers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column" id="contact">
+            <h3>Contact</h3>
+            <address>
+              <a href="tel:+17809371373">(780) 937 1373</a>
+              <a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a>
+              <span>8812 217st NW<br>Edmonton, AB T5T 4R4</span>
+            </address>
+          </div>
+        </div>
       </div>
-      <div class="footer-nav-cols">
-        <div class="footer-col"><h3>Services</h3><ul><li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li><li><a href="compliance.html">Compliance Services</a></li></ul></div>
-        <div class="footer-col"><h3>Company</h3><ul><li><a href="index.html#top">About FlowFreight</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
-        <div class="footer-col"><h3>Resources</h3><ul><li><a href="answers.html">Answers</a></li></ul></div>
-        <div class="footer-col"><h3>Contact</h3><address><a href="tel:+17809371373">(780) 937 1373</a><a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a><span>8812 217st NW<br>Edmonton, AB T5T 4R4</span></address></div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(246,243,238,0.12)] pt-5 text-[0.85rem] leading-[1.45]">
+        <p class="leading-[1.45]">&copy; 2026 FlowFreight, All rights reserved.</p>
+        <div class="flex items-center gap-2 [&>a]:text-[0.88rem] [&>a:hover]:text-[#ffb068] [&>a:hover]:underline [&>a:focus-visible]:text-[#ffb068]">
+          <a href="privacy.html">Privacy Policy</a>
+          <span class="text-line" aria-hidden="true">|</span>
+          <a href="#terms">Terms of Service</a>
+        </div>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <p class="footer-copyright">&copy; 2026 FlowFreight, All rights reserved.</p>
-      <div class="footer-legal-links"><a href="privacy.html">Privacy Policy</a><span class="footer-legal-divider" aria-hidden="true">|</span><a href="#terms">Terms of Service</a></div>
-    </div>
-  </footer>
+    </footer>
 </body>
 </html>

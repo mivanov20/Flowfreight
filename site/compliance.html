@@ -5,66 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="FlowFreight compliance support with cross-border process and documentation structure.">
   <title>FlowFreight | Compliance</title>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="tailwind.css">
   <script src="app.js" type="module"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body class="font-sans">
+  <a class="skip-link underline absolute top-0 -left-[10000px] z-1000 bg-[#111] px-[0.85rem] py-[0.6rem] text-white focus:top-4 focus:left-4" href="#main-content">Skip to main content</a>
 
-  <header class="site-header" aria-label="Primary navigation">
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="FlowFreight home">
-        <span class="brand-logo" aria-hidden="true">
+  <header class="site-header sticky top-0 z-100 border-b border-line bg-header shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-[18px]" aria-label="Primary navigation">
+    <div class="relative mx-auto flex min-h-[4.8rem] w-[min(1320px,94vw)] items-center justify-between gap-[0.8rem] max-[1181px]:flex-wrap max-[861px]:py-[0.6rem]">
+      <a class="inline-flex items-center gap-[0.55rem]" href="index.html" aria-label="FlowFreight home">
+        <span class="grid size-12 place-items-center overflow-hidden" aria-hidden="true">
           <img
             src="../assets/uploads/light logo.png"
             data-logo-light="../assets/uploads/light logo.png"
             data-logo-dark="../assets/uploads/dark logo.png"
             alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
           >
         </span>
-        <span class="brand-name">FlowFreight</span>
+        <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap">FlowFreight</span>
       </a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="bookkeeping-tax.html">Bookkeeping & Tax</a>
-        <a href="compliance.html" aria-current="page">Compliance Services</a>
-        <a href="start-business.html">Start a Business</a>
-        <a href="us-operations.html">U.S. Operations</a>
-        <a href="answers.html">Answers</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="contact.html">Contact Us</a>
+      <nav class="flex flex-wrap items-center gap-[0.12rem] rounded-full border border-line bg-nav-track p-[0.22rem] max-[1181px]:order-3 max-[1181px]:flex-[1_0_100%] max-[1181px]:rounded-[18px]">
+        <a href="index.html" class="nav-link">Home</a>
+        <a class="nav-link" href="bookkeeping-tax.html">Bookkeeping & Tax</a>
+        <a href="compliance.html" aria-current="page" class="nav-link bg-[rgba(255,122,26,0.16)]! text-accent!">Compliance Services</a>
+        <a class="nav-link" href="start-business.html">Start a Business</a>
+        <a class="nav-link" href="us-operations.html">U.S. Operations</a>
+        <a class="nav-link" href="answers.html">Answers</a>
+        <a class="nav-link" href="pricing.html">Pricing</a>
+        <a class="nav-link bg-[linear-gradient(180deg,#d2650e,#c2410c)] text-[0.9rem]! leading-[1.2]! font-[750]! text-white! shadow-[0_8px_20px_rgba(194,65,12,0.38)] hover:bg-[#b45309] hover:bg-none hover:shadow-[0_0_0_1px_rgba(255,176,104,0.45),0_10px_26px_rgba(255,122,26,0.4)]" href="contact.html">Contact Us</a>
       </nav>
-      <div class="menu-wrap">
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="theme-popup" aria-expanded="false">
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-          <span class="menu-toggle-line" aria-hidden="true"></span>
-        </button>
-        <div class="theme-popup" id="theme-popup">
-          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark Mode</button>
-        </div>
+      <div class="relative inline-flex items-center max-[1181px]:ml-auto">
+        <button class="theme-toggle dolphin-switch outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch light or dark mode"></button>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="page-content compliance-page">
-    <section class="section compliance-intro" id="top">
-      <div class="compliance-photo-placeholder">
+  <main id="main-content" class="page-content grid w-full">
+    <section class="relative flex min-h-[clamp(460px,calc(100vw/1.777),70svh)] w-full items-center overflow-hidden bg-[#07090e] max-[900px]:block max-[900px]:min-h-0" id="top">
+      <div class="hero-photo after:pointer-events-none after:absolute after:inset-0 after:z-1 after:bg-[linear-gradient(90deg,rgba(7,9,14,0.72),rgba(7,9,14,0.16)_46%,rgba(7,9,14,0.28))] after:content-[''] max-[900px]:relative max-[900px]:inset-auto max-[900px]:aspect-[1672/941] max-[900px]:w-full max-[900px]:after:hidden">
+        <img src="../assets/3.1.jpg" alt="" aria-hidden="true">
         <img src="../assets/3.1.jpg" alt="Advisor reviewing compliance paperwork at an office desk">
       </div>
-      <div class="compliance-intro-copy">
-        <h1>One Business.<br>Connected Systems.</h1>
-        <h2>Running a trucking company involves far more than what happens on the road.</h2>
-        <a class="btn" href="#services">Explore Services</a>
+      <div class="relative z-1 text-[#f6f3ee] [text-shadow:0_2px_12px_rgba(0,0,0,0.78)] min-[901px]:box-content min-[901px]:w-[min(22rem,78vw)] min-[901px]:pt-16 min-[901px]:pr-12 min-[901px]:pb-16 min-[901px]:pl-gutter-vw max-[900px]:w-full max-[900px]:px-gutter-vw max-[900px]:py-10">
+        <h1 class="text-[clamp(1.6rem,4.2vw,2.85rem)] leading-[1.15] font-[760] tracking-[-0.04em] min-[901px]:max-w-[11ch] min-[901px]:text-balance">One Business.<br>Connected Systems.</h1>
+        <h2 class="section-title mt-6 mb-8 max-w-[34rem]">Running a trucking company involves far more than what happens on the road.</h2>
+        <a class="btn-action" href="compliance-details.html">Explore Services</a>
       </div>
     </section>
 
-    <section class="section compliance-services-overview" id="services">
-      <h2 class="compliance-services-intro">Whatever stage you're in, the work behind every mile still has to come together.</h2>
-      <div class="compliance-services-columns">
-        <article class="compliance-service-column">
-          <h2>Registrations</h2>
-          <p>
+    <section class="w-full px-gutter py-section" id="services">
+      <h2 class="section-title mx-auto max-w-[58rem] text-center">Whatever stage you're in, the work behind every mile still has to come together.</h2>
+      <div class="mx-auto mt-stack grid w-full grid-cols-2 gap-[clamp(2rem,4vw,4.5rem)] max-[760px]:grid-cols-1 max-[760px]:gap-stack">
+        <article class="card-panel">
+          <h2 class="section-title mb-[1.8rem]">Registrations</h2>
+          <p class="pt-[1.8rem] leading-[1.6] text-muted">
             Carrier Registration &amp; Safety Certification<br>
             IFTA &amp; IRP Initial Registration &amp; Renewals<br>
             Weight Station Bypass Programs<br>
@@ -72,9 +67,9 @@
           </p>
         </article>
 
-        <article class="compliance-service-column">
-          <h2>Permits</h2>
-          <p>
+        <article class="card-panel">
+          <h2 class="section-title mb-[1.8rem]">Permits</h2>
+          <p class="pt-[1.8rem] leading-[1.6] text-muted">
             Temporary (Single) Trip Permits<br>
             Oversized Permits<br>
             Heavy Haul Permits<br>
@@ -82,9 +77,9 @@
           </p>
         </article>
 
-        <article class="compliance-service-column">
-          <h2>Compliance &amp; Safety</h2>
-          <p>
+        <article class="card-panel">
+          <h2 class="section-title mb-[1.8rem]">Compliance &amp; Safety</h2>
+          <p class="pt-[1.8rem] leading-[1.6] text-muted">
             Driver Qualification Files<br>
             Vehicle Maintenance &amp; Inspection Records<br>
             HOS Monitoring and ELD Mandate<br>
@@ -93,9 +88,9 @@
           </p>
         </article>
 
-        <article class="compliance-service-column">
-          <h2>Bookkeeping &amp; Tax</h2>
-          <p>
+        <article class="card-panel">
+          <h2 class="section-title mb-[1.8rem]">Bookkeeping &amp; Tax</h2>
+          <p class="pt-[1.8rem] leading-[1.6] text-muted">
             Bookkeeping<br>
             Income Tax<br>
             IFTA Reporting
@@ -104,19 +99,19 @@
       </div>
     </section>
 
-    <section class="section compliance-services-overview compliance-audits-section">
-      <div class="compliance-services-columns">
-        <article class="compliance-service-column">
-          <h2>Canadian Carrier Audits</h2>
-          <p>
+    <section class="w-full px-gutter py-section">
+      <div class="grid w-full grid-cols-2 gap-[clamp(2rem,4vw,4.5rem)] max-[760px]:grid-cols-1 max-[760px]:gap-stack">
+        <article class="card-panel">
+          <h2 class="section-title mb-[1.8rem]">Canadian Carrier Audits</h2>
+          <p class="pt-[1.8rem] leading-[1.6] text-muted">
             New Carrier Compliance Review - Alberta<br>
             NSC / Facility Audits - Canada
           </p>
         </article>
 
-        <article class="compliance-service-column">
-          <h2>Representation &amp; Follow-Up</h2>
-          <p>
+        <article class="card-panel">
+          <h2 class="section-title mb-[1.8rem]">Representation &amp; Follow-Up</h2>
+          <p class="pt-[1.8rem] leading-[1.6] text-muted">
             Documentation Review and Submission<br>
             Representation<br>
             Corrective Action
@@ -124,22 +119,80 @@
         </article>
       </div>
 
-      <p class="compliance-audits-statement">
+      <p class="mx-auto mt-stack text-center leading-[1.6]">
         Every trucking company eventually develops its own way of operating.<br>
         A well-run operation is built on systems that work together.
       </p>
     </section>
 
-    <footer class="site-footer" aria-label="Site footer">
-      <div class="footer-inner">
-        <div class="footer-brand-col">
-          <a class="footer-brand" href="index.html" aria-label="FlowFreight home"><span class="brand-logo" aria-hidden="true"><img src="../assets/uploads/light logo.png" data-logo-light="../assets/uploads/light logo.png" data-logo-dark="../assets/uploads/dark logo.png" alt=""></span><span class="brand-name">FlowFreight</span></a>
-          <p class="footer-tagline">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p>
-          <div class="footer-social-links"><a class="social-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="FlowFreight on LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a></div>
+    <footer class="site-footer w-full border-t border-[rgba(246,243,238,0.1)] bg-[#05060a] px-gutter pt-section pb-[calc(var(--spacing-section)*0.75)] text-[#d9d3cb]" aria-label="Site footer">
+      <div class="grid grid-cols-[1.25fr_2fr] items-start gap-10 max-[981px]:grid-cols-1">
+        <div class="flex flex-col gap-3">
+          <a class="inline-flex items-center gap-[0.6rem]" href="index.html" aria-label="FlowFreight home">
+            <span class="grid size-[42px] place-items-center overflow-hidden" aria-hidden="true">
+              <img
+                src="../assets/uploads/light logo.png"
+                data-logo-light="../assets/uploads/light logo.png"
+                data-logo-dark="../assets/uploads/dark logo.png"
+                alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
+              >
+            </span>
+            <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap text-[#f6f3ee]">FlowFreight</span>
+          </a>
+          <p class="text-[0.85rem] leading-[1.45]">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p>
+          <div class="mt-[0.35rem] flex items-center gap-2">
+            <a class="inline-flex size-[34px] items-center justify-center rounded-full border border-[rgba(246,243,238,0.16)] text-[#f6f3ee] outline-none transition duration-150 hover:-translate-y-0.5 hover:bg-[rgba(255,122,26,0.12)] hover:text-[#ffb068] focus-visible:bg-[rgba(255,122,26,0.12)] focus-visible:text-[#ffb068]" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="FlowFreight on LinkedIn">
+              <svg viewBox="0 0 24 24" class="size-[18px] fill-current" width="20" height="20" aria-hidden="true" focusable="false">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+          </div>
         </div>
-        <div class="footer-nav-cols"><div class="footer-col"><h3>Services</h3><ul><li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li><li><a href="compliance.html">Compliance Services</a></li></ul></div><div class="footer-col"><h3>Company</h3><ul><li><a href="index.html#top">About FlowFreight</a></li><li><a href="index.html#contact">Contact us</a></li></ul></div><div class="footer-col"><h3>Resources</h3><ul><li><a href="answers.html">Answers</a></li></ul></div><div class="footer-col" id="contact"><h3>Contact</h3><address><a href="tel:+17809371373">(780) 937 1373</a><a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a><span>8812 217st NW<br>Edmonton, AB T5T 4R4</span></address></div></div>
+
+        <div class="grid grid-cols-4 gap-5 max-[981px]:grid-cols-2 max-[981px]:gap-6 max-[601px]:grid-cols-1">
+          <div class="footer-column">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li>
+              <li><a href="compliance.html">Compliance Services</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="index.html#top">About FlowFreight</a></li>
+              <li><a href="index.html#contact">Contact us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="answers.html">Answers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column" id="contact">
+            <h3>Contact</h3>
+            <address>
+              <a href="tel:+17809371373">(780) 937 1373</a>
+              <a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a>
+              <span>8812 217st NW<br>Edmonton, AB T5T 4R4</span>
+            </address>
+          </div>
+        </div>
       </div>
-      <div class="footer-bottom"><p class="footer-copyright">&copy; 2026 FlowFreight, All rights reserved.</p><div class="footer-legal-links"><a href="privacy.html">Privacy Policy</a><span class="footer-legal-divider" aria-hidden="true">|</span><a href="#terms">Terms of Service</a></div></div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(246,243,238,0.12)] pt-5 text-[0.85rem] leading-[1.45]">
+        <p class="leading-[1.45]">&copy; 2026 FlowFreight, All rights reserved.</p>
+        <div class="flex items-center gap-2 [&>a]:text-[0.88rem] [&>a:hover]:text-[#ffb068] [&>a:hover]:underline [&>a:focus-visible]:text-[#ffb068]">
+          <a href="privacy.html">Privacy Policy</a>
+          <span class="text-line" aria-hidden="true">|</span>
+          <a href="#terms">Terms of Service</a>
+        </div>
+      </div>
     </footer>
   </main>
 </body>

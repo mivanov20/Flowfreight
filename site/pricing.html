@@ -4,42 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="FlowFreight pricing for bookkeeping, tax, compliance, and operations support.">
-  <link rel="stylesheet" href="site.css">
-  <script src="app.js" type="module"></script>
   <title>FlowFreight | Pricing</title>
+  <link rel="stylesheet" href="tailwind.css">
+  <script src="app.js" type="module"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header" aria-label="Primary navigation">
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="FlowFreight home">
-        <span class="brand-logo" aria-hidden="true"><img src="../assets/uploads/light logo.png" data-logo-light="../assets/uploads/light logo.png" data-logo-dark="../assets/uploads/dark logo.png" alt=""></span>
-        <span class="brand-name">FlowFreight</span>
+<body class="font-sans">
+  <a class="skip-link underline absolute top-0 -left-[10000px] z-1000 bg-[#111] px-[0.85rem] py-[0.6rem] text-white focus:top-4 focus:left-4" href="#main-content">Skip to main content</a>
+
+  <header class="site-header sticky top-0 z-100 border-b border-line bg-header shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-[18px]" aria-label="Primary navigation">
+    <div class="relative mx-auto flex min-h-[4.8rem] w-[min(1320px,94vw)] items-center justify-between gap-[0.8rem] max-[1181px]:flex-wrap max-[861px]:py-[0.6rem]">
+      <a class="inline-flex items-center gap-[0.55rem]" href="index.html" aria-label="FlowFreight home">
+        <span class="grid size-12 place-items-center overflow-hidden" aria-hidden="true">
+          <img
+            src="../assets/uploads/light logo.png"
+            data-logo-light="../assets/uploads/light logo.png"
+            data-logo-dark="../assets/uploads/dark logo.png"
+            alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
+          >
+        </span>
+        <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap">FlowFreight</span>
       </a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a>
-        <a href="compliance.html">Compliance Services</a>
-        <a href="start-business.html">Start a Business</a>
-        <a href="us-operations.html">U.S. Operations</a>
-        <a href="answers.html">Answers</a>
-        <a href="pricing.html" aria-current="page">Pricing</a>
-        <a href="contact.html">Contact Us</a>
+      <nav class="flex flex-wrap items-center gap-[0.12rem] rounded-full border border-line bg-nav-track p-[0.22rem] max-[1181px]:order-3 max-[1181px]:flex-[1_0_100%] max-[1181px]:rounded-[18px]">
+        <a href="index.html" class="nav-link">Home</a>
+        <a class="nav-link" href="bookkeeping-tax.html">Bookkeeping & Tax</a>
+        <a class="nav-link" href="compliance.html">Compliance Services</a>
+        <a class="nav-link" href="start-business.html">Start a Business</a>
+        <a class="nav-link" href="us-operations.html">U.S. Operations</a>
+        <a class="nav-link" href="answers.html">Answers</a>
+        <a href="pricing.html" aria-current="page" class="nav-link bg-[rgba(255,122,26,0.16)]! text-accent!">Pricing</a>
+        <a class="nav-link bg-[linear-gradient(180deg,#d2650e,#c2410c)] text-[0.9rem]! leading-[1.2]! font-[750]! text-white! shadow-[0_8px_20px_rgba(194,65,12,0.38)] hover:bg-[#b45309] hover:bg-none hover:shadow-[0_0_0_1px_rgba(255,176,104,0.45),0_10px_26px_rgba(255,122,26,0.4)]" href="contact.html">Contact Us</a>
       </nav>
-      <div class="menu-wrap">
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="theme-popup" aria-expanded="false"><span class="menu-toggle-line" aria-hidden="true"></span><span class="menu-toggle-line" aria-hidden="true"></span><span class="menu-toggle-line" aria-hidden="true"></span></button>
-        <div class="theme-popup" id="theme-popup"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark Mode</button></div>
+      <div class="relative inline-flex items-center max-[1181px]:ml-auto">
+        <button class="theme-toggle dolphin-switch outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch light or dark mode"></button>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="page-content">
-    <section class="section pricing-page" id="pricing">
-      <h1>Every File Carries<br>Its Own History.</h1>
-      <p>The request tells us what needs to be done.<br>The records tell us where to begin.</p>
+  <main id="main-content" class="page-content grid w-full">
+    <section class="w-full bg-[#07090e]" id="top">
+      <div class="@container relative w-full">
+        <img class="block aspect-[2400/805] h-auto w-full object-cover" src="../assets/1.2. Divider copy.jpg" width="2513" height="1197" alt="Highway leading through pine forest toward snow-capped mountains">
+        <div class="px-gutter py-8 text-left text-[#f6f3ee] min-[641px]:absolute min-[641px]:inset-0 min-[641px]:flex min-[641px]:flex-col min-[641px]:justify-center min-[641px]:bg-[linear-gradient(90deg,rgba(7,9,14,0.86)_0%,rgba(7,9,14,0.62)_36%,rgba(7,9,14,0)_64%)] min-[641px]:py-0">
+          <h1 class="text-[clamp(1.6rem,4.2vw,2.85rem)] leading-[1.15] font-[760] tracking-[-0.04em] [text-shadow:0_2px_12px_rgba(0,0,0,0.75)] min-[641px]:text-[4.2cqw]">Every File Carries<br>Its Own History.</h1>
+          <p class="mt-4 text-[clamp(1rem,2vw,1.3rem)] leading-[1.5] font-semibold [text-shadow:0_1px_8px_rgba(0,0,0,0.7)] min-[641px]:mt-[1.8cqw] min-[641px]:text-[1.6cqw]">The request tells us what needs to be done.<br>The records tell us where to begin.</p>
+        </div>
+      </div>
+    </section>
 
-      <div class="pricing-table" aria-label="FlowFreight service pricing">
-        <article class="pricing-row">
+    <section class="w-full [background:radial-gradient(circle_at_88%_0%,rgba(255,122,26,0.14),transparent_26rem),var(--bg)] px-gutter py-section text-left" id="pricing">
+      <div class="w-full overflow-hidden rounded-[18px] border border-line bg-surface" aria-label="FlowFreight service pricing">
+        <article class="pricing-row labeled-row">
           <h2>Start Your Business</h2>
           <div class="pricing-details">
             <ul>
@@ -55,7 +70,7 @@
           <div class="pricing-cost"><span>Starting At</span><strong>$399</strong><small>Includes all services<br>listed in this section</small></div>
         </article>
 
-        <article class="pricing-row">
+        <article class="pricing-row paired-row">
           <h2>Registrations,<br>Permits &amp;<br>Fuel Tax</h2>
           <div class="pricing-details">
             <ul>
@@ -67,15 +82,15 @@
             </ul>
           </div>
           <div class="pricing-cost pricing-cost-stack">
-            <div><span>&nbsp;</span><strong>$39 <small>per truck</small></strong></div>
-            <div><span>&nbsp;</span><strong>$29 <small>per permit</small></strong></div>
-            <div><span>&nbsp;</span><strong>$69 <small>+ $20 per each additional truck</small></strong></div>
-            <div><span>&nbsp;</span><strong>$49 <small>+ $20 per each additional truck</small></strong></div>
-            <div><span>&nbsp;</span><strong>$49</strong></div>
+            <div><strong>$39 <small>per truck</small></strong></div>
+            <div><strong>$29 <small>per permit</small></strong></div>
+            <div><strong>$69 <small>+ $20 per each additional truck</small></strong></div>
+            <div><strong>$49 <small>+ $20 per each additional truck</small></strong></div>
+            <div><strong>$49</strong></div>
           </div>
         </article>
 
-        <article class="pricing-row">
+        <article class="pricing-row labeled-row">
           <h2>Compliance<br>&amp; Safety</h2>
           <div class="pricing-details">
             <ul>
@@ -101,19 +116,19 @@
           </div>
         </article>
 
-        <article class="pricing-row bookkeeping-row">
+        <article class="pricing-row bookkeeping-row labeled-row">
           <h2>Bookkeeping<br>&amp; Corporate<br>Tax</h2>
           <div class="pricing-details pricing-detail-prices">
             <div class="pricing-package"><h3>Seasonal Operations <span>(up to 8 months per year)</span></h3><ul><li>Bookkeeping</li><li>GST/HST Filings</li><li>Corporate Tax Return</li></ul></div>
             <div class="pricing-package"><h3>Year-Round Operations</h3><ul><li>Bookkeeping</li><li>GST/HST Filings</li><li>Corporate Tax Return</li></ul></div>
           </div>
           <div class="pricing-cost pricing-cost-stack bookkeeping-pricing-cost">
-            <div><span>Starting at</span><strong>$1,799<small>per year</small></strong></div>
-            <div><span>Starting at</span><strong>$2,299<small>per year</small></strong></div>
+            <div><span>Starting at</span><strong>$1,799 <small>per year</small></strong></div>
+            <div><strong>$2,299 <small>per year</small></strong></div>
           </div>
         </article>
 
-        <article class="pricing-row">
+        <article class="pricing-row labeled-row">
           <h2>U.S.<br>Operations</h2>
           <div class="pricing-details pricing-detail-prices">
             <ul>
@@ -124,23 +139,73 @@
               <li>NMFTA/DOT Audit Preparation, Response, Representation</li>
             </ul>
           </div>
-          <div class="pricing-cost pricing-cost-stack"><div><span>Starting at</span><strong>$299</strong></div><div><span>Starting at</span><strong>$199</strong></div></div>
+          <div class="pricing-cost pricing-cost-stack"><div><span>Starting at</span><strong>$299</strong></div><div><span>&nbsp;</span><strong>$199</strong></div></div>
         </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" aria-label="Site footer">
-    <div class="footer-inner">
-      <div class="footer-brand-col"><a class="footer-brand" href="index.html" aria-label="FlowFreight home"><span class="brand-logo" aria-hidden="true"><img src="../assets/uploads/light logo.png" data-logo-light="../assets/uploads/light logo.png" data-logo-dark="../assets/uploads/dark logo.png" alt=""></span><span class="brand-name">FlowFreight</span></a><p class="footer-tagline">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p></div>
-      <div class="footer-nav-cols">
-        <div class="footer-col"><h3>Services</h3><ul><li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li><li><a href="compliance.html">Compliance Services</a></li></ul></div>
-        <div class="footer-col"><h3>Company</h3><ul><li><a href="index.html#top">About FlowFreight</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
-        <div class="footer-col"><h3>Resources</h3><ul><li><a href="answers.html">Answers</a></li></ul></div>
-        <div class="footer-col"><h3>Contact</h3><address><a href="tel:+17809371373">(780) 937 1373</a><a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a><span>8812 217st NW<br>Edmonton, AB T5T 4R4</span></address></div>
+  <footer class="site-footer w-full border-t border-[rgba(246,243,238,0.1)] bg-[#05060a] px-gutter pt-section pb-[calc(var(--spacing-section)*0.75)] text-[#d9d3cb]" aria-label="Site footer">
+      <div class="grid grid-cols-[1.25fr_2fr] items-start gap-10 max-[981px]:grid-cols-1">
+        <div class="flex flex-col gap-3">
+          <a class="inline-flex items-center gap-[0.6rem]" href="index.html" aria-label="FlowFreight home">
+            <span class="grid size-[42px] place-items-center overflow-hidden" aria-hidden="true">
+              <img
+                src="../assets/uploads/light logo.png"
+                data-logo-light="../assets/uploads/light logo.png"
+                data-logo-dark="../assets/uploads/dark logo.png"
+                alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
+              >
+            </span>
+            <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap text-[#f6f3ee]">FlowFreight</span>
+          </a>
+          <p class="text-[0.85rem] leading-[1.45]">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-5 max-[981px]:grid-cols-2 max-[981px]:gap-6 max-[601px]:grid-cols-1">
+          <div class="footer-column">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li>
+              <li><a href="compliance.html">Compliance Services</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="index.html#top">About FlowFreight</a></li>
+              <li><a href="contact.html">Contact us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="answers.html">Answers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column" id="contact">
+            <h3>Contact</h3>
+            <address>
+              <a href="tel:+17809371373">(780) 937 1373</a>
+              <a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a>
+              <span>8812 217st NW<br>Edmonton, AB T5T 4R4</span>
+            </address>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="footer-bottom"><p class="footer-copyright">&copy; 2026 FlowFreight, All rights reserved.</p><div class="footer-legal-links"><a href="privacy.html">Privacy Policy</a><span class="footer-legal-divider" aria-hidden="true">|</span><a href="#terms">Terms of Service</a></div></div>
-  </footer>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(246,243,238,0.12)] pt-5 text-[0.85rem] leading-[1.45]">
+        <p class="leading-[1.45]">&copy; 2026 FlowFreight, All rights reserved.</p>
+        <div class="flex items-center gap-2 [&>a]:text-[0.88rem] [&>a:hover]:text-[#ffb068] [&>a:hover]:underline [&>a:focus-visible]:text-[#ffb068]">
+          <a href="privacy.html">Privacy Policy</a>
+          <span class="text-line" aria-hidden="true">|</span>
+          <a href="#terms">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
 </body>
 </html>

@@ -1,6 +1,7 @@
 import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 
 const root = import.meta.dirname
 const skip = new Set(['node_modules', 'dist', '.git', '_inspect'])
@@ -22,6 +23,7 @@ function collectHtml(dir, prefix = '') {
 
 // Publish every HTML page, including the pages under site/.
 export default defineConfig({
+  plugins: [tailwindcss()],
   build: {
     rollupOptions: {
       input: collectHtml(root),

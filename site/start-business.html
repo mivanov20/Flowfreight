@@ -4,99 +4,157 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Start your trucking business with FlowFreight's practical registration, compliance, and operating support.">
-  <link rel="stylesheet" href="site.css">
-  <script src="app.js" type="module"></script>
   <title>FlowFreight | Start a Business</title>
+  <link rel="stylesheet" href="tailwind.css">
+  <script src="app.js" type="module"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header" aria-label="Primary navigation">
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="FlowFreight home">
-        <span class="brand-logo" aria-hidden="true"><img src="../assets/uploads/light logo.png" data-logo-light="../assets/uploads/light logo.png" data-logo-dark="../assets/uploads/dark logo.png" alt=""></span>
-        <span class="brand-name">FlowFreight</span>
+<body class="font-sans">
+  <a class="skip-link underline absolute top-0 -left-[10000px] z-1000 bg-[#111] px-[0.85rem] py-[0.6rem] text-white focus:top-4 focus:left-4" href="#main-content">Skip to main content</a>
+
+  <header class="site-header sticky top-0 z-100 border-b border-line bg-header shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur-[18px]" aria-label="Primary navigation">
+    <div class="relative mx-auto flex min-h-[4.8rem] w-[min(1320px,94vw)] items-center justify-between gap-[0.8rem] max-[1181px]:flex-wrap max-[861px]:py-[0.6rem]">
+      <a class="inline-flex items-center gap-[0.55rem]" href="index.html" aria-label="FlowFreight home">
+        <span class="grid size-12 place-items-center overflow-hidden" aria-hidden="true">
+          <img
+            src="../assets/uploads/light logo.png"
+            data-logo-light="../assets/uploads/light logo.png"
+            data-logo-dark="../assets/uploads/dark logo.png"
+            alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
+          >
+        </span>
+        <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap">FlowFreight</span>
       </a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a>
-        <a href="compliance.html">Compliance Services</a>
-        <a href="start-business.html" aria-current="page">Start a Business</a>
-        <a href="us-operations.html">U.S. Operations</a>
-        <a href="answers.html">Answers</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="contact.html">Contact Us</a>
+      <nav class="flex flex-wrap items-center gap-[0.12rem] rounded-full border border-line bg-nav-track p-[0.22rem] max-[1181px]:order-3 max-[1181px]:flex-[1_0_100%] max-[1181px]:rounded-[18px]">
+        <a href="index.html" class="nav-link">Home</a>
+        <a class="nav-link" href="bookkeeping-tax.html">Bookkeeping & Tax</a>
+        <a class="nav-link" href="compliance.html">Compliance Services</a>
+        <a href="start-business.html" aria-current="page" class="nav-link bg-[rgba(255,122,26,0.16)]! text-accent!">Start a Business</a>
+        <a class="nav-link" href="us-operations.html">U.S. Operations</a>
+        <a class="nav-link" href="answers.html">Answers</a>
+        <a class="nav-link" href="pricing.html">Pricing</a>
+        <a class="nav-link bg-[linear-gradient(180deg,#d2650e,#c2410c)] text-[0.9rem]! leading-[1.2]! font-[750]! text-white! shadow-[0_8px_20px_rgba(194,65,12,0.38)] hover:bg-[#b45309] hover:bg-none hover:shadow-[0_0_0_1px_rgba(255,176,104,0.45),0_10px_26px_rgba(255,122,26,0.4)]" href="contact.html">Contact Us</a>
       </nav>
-      <div class="menu-wrap">
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="theme-popup" aria-expanded="false"><span class="menu-toggle-line" aria-hidden="true"></span><span class="menu-toggle-line" aria-hidden="true"></span><span class="menu-toggle-line" aria-hidden="true"></span></button>
-        <div class="theme-popup" id="theme-popup"><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark Mode</button></div>
+      <div class="relative inline-flex items-center max-[1181px]:ml-auto">
+        <button class="theme-toggle dolphin-switch outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch light or dark mode"></button>
       </div>
     </div>
   </header>
 
-  <main id="main-content" class="page-content">
-    <section class="photo-hero start-business-hero" id="top">
-      <div class="photo-hero-bg">
-        <img src="../assets/4.1..jpg" alt="Person sitting on the step of a black Volvo truck in a gravel yard">
+  <main id="main-content" class="page-content grid w-full">
+    <section class="w-full bg-[#07090e]" id="top">
+      <div class="@container relative w-full">
+      <img class="block h-auto w-full object-cover object-[50%_50%] aspect-[2400/805]" src="../assets/4.1..jpg" width="1600" height="2133" alt="Person sitting on the step of a black Volvo truck in a gravel yard">
+      <div class="px-gutter py-8 text-left text-[#f6f3ee] min-[641px]:absolute min-[641px]:inset-0 min-[641px]:bg-[linear-gradient(90deg,rgba(7,9,14,0.82)_0%,rgba(7,9,14,0.66)_32%,rgba(7,9,14,0)_56%)] min-[641px]:py-[3cqw]">
+        <h1 class="text-[clamp(1.6rem,4.2vw,2.85rem)] leading-[1.15] font-[760] tracking-[-0.04em] [text-shadow:0_2px_12px_rgba(0,0,0,0.75)] min-[641px]:max-w-[42cqw] min-[641px]:text-[max(20px,3cqw)]">A truck does not make you a carrier.</h1>
+        <p class="mt-6 text-[clamp(1.15rem,2.5vw,1.7rem)] leading-[1.35] font-semibold [text-shadow:0_1px_8px_rgba(0,0,0,0.7)] min-[641px]:mt-[1.6cqw] min-[641px]:max-w-[38cqw] min-[641px]:text-[max(13px,1.5cqw)]">Buying a truck is often the easiest part.<br>What takes more time is getting everything in place so you can operate legally.</p>
+        <a class="btn-action mt-7 min-[641px]:mt-[2cqw] min-[641px]:self-start min-[641px]:text-[max(12px,1.2cqw)]!" href="start-business-journey.html">Begin the Journey</a>
       </div>
-      <div class="photo-hero-overlay">
-        <h1 class="photo-hero-title">A truck does not make you a carrier.</h1>
-        <p class="photo-hero-subtitle">Buying a truck is often the easiest part.<br>What takes more time is getting everything in place so you can operate legally.</p>
-        <a class="btn" href="answers.html?topic=start-business">Begin the Journey</a>
       </div>
     </section>
 
-    <section class="start-business-intro" aria-labelledby="journey-title">
-      <p class="start-business-requirements">The requirements depend on where you operate, what you haul,<br class="desktop-break"> your vehicle weight, and how you operate.</p>
-      <p class="start-business-transition">Nothing happens all at once.</p>
-      <h2 id="journey-title">The Road to Your First Load</h2>
+    <section class="w-full bg-page px-5 py-section text-center" aria-labelledby="journey-title">
+      <p class="mx-auto max-w-[62rem] leading-[1.6]">The requirements depend on where you operate, what you haul,<br class="max-[640px]:hidden"> your vehicle weight, and how you operate.</p>
+      <p class="mx-auto mt-stack mb-4 leading-[1.6] text-muted italic">Nothing happens all at once.</p>
+      <h2 class="section-title mx-auto max-w-[850px]" id="journey-title">The Road to Your First Load</h2>
     </section>
 
-    <section class="start-business-steps" aria-label="Steps to start a trucking business">
-      <article class="start-business-step">
-        <h3>Business Setup</h3>
-        <ul>
-          <li>Incorporation</li>
-          <li>CRA Business Accounts</li>
-          <li>Worker&rsquo;s Compensation</li>
-          <li>Insurance Requirements</li>
+    <section class="grid w-full grid-cols-3 gap-[clamp(1.5rem,5vw,5rem)] px-gutter py-section max-[640px]:grid-cols-1 max-[640px]:gap-0" aria-label="Steps to start a trucking business">
+      <article class="card-panel px-5 pt-[1.35rem] pb-[1.45rem] not-first:border-l-transparent max-[640px]:not-first:mt-6 max-[640px]:not-first:border-t-transparent">
+        <h3 class="mb-6 text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Business Setup</h3>
+        <ul class="grid gap-[0.8rem]">
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Incorporation</li>
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">CRA Business Accounts</li>
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Worker&rsquo;s Compensation</li>
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Insurance Requirements</li>
         </ul>
       </article>
-      <article class="start-business-step">
-        <h3>Carrier Setup &amp; Registrations</h3>
-        <ul>
-          <li>Carrier Registration &amp; Safety Certification</li>
-          <li>Vehicle Registration &amp; Licensing</li>
+      <article class="card-panel px-5 pt-[1.35rem] pb-[1.45rem] not-first:border-l-transparent max-[640px]:not-first:mt-6 max-[640px]:not-first:border-t-transparent">
+        <h3 class="mb-6 text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Carrier Setup &amp; Registrations</h3>
+        <ul class="grid gap-[0.8rem]">
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Carrier Registration &amp; Safety Certification</li>
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Vehicle Registration &amp; Licensing</li>
         </ul>
       </article>
-      <article class="start-business-step">
-        <h3>Safety &amp; Compliance</h3>
-        <ul>
-          <li>Safety Program &amp; Policies</li>
-          <li>Inspection &amp; Maintenance Programs</li>
-          <li>Driver Files</li>
-          <li>Vehicle Files</li>
-          <li>Hours of Service &amp; ELD</li>
+      <article class="card-panel px-5 pt-[1.35rem] pb-[1.45rem] not-first:border-l-transparent max-[640px]:not-first:mt-6 max-[640px]:not-first:border-t-transparent">
+        <h3 class="mb-6 text-[1.12rem] leading-[1.2] font-extrabold tracking-[-0.02em]">Safety &amp; Compliance</h3>
+        <ul class="grid gap-[0.8rem]">
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Safety Program &amp; Policies</li>
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Inspection &amp; Maintenance Programs</li>
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Driver Files</li>
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Vehicle Files</li>
+          <li class="relative pl-[1.1rem] text-[0.95rem] leading-[1.45] text-muted before:absolute before:left-0 before:font-extrabold before:text-gold before:content-['•']">Hours of Service &amp; ELD</li>
         </ul>
       </article>
     </section>
 
-    <section class="start-business-closing" aria-label="Starting a trucking business statement">
-      <p>Before the first load, before the first invoice, before the first customer, there are registrations, records, and systems quietly coming together. They are rarely remembered once the wheels are turning.</p>
-      <p>But they are the reason the story can begin.</p>
+    <section class="w-full bg-page px-[max(1.25rem,calc((100%-min(900px,88vw))/2))] py-section text-center" aria-label="Starting a trucking business statement">
+      <p class="mx-auto max-w-[62ch] leading-[1.6] text-muted">Before the first load, before the first invoice, before the first customer, there are registrations, records, and systems quietly coming together. They are rarely remembered once the wheels are turning.</p>
+      <p class="mx-auto max-w-[62ch] leading-[1.6] text-muted">But they are the reason the story can begin.</p>
     </section>
   </main>
 
-  <footer class="site-footer" aria-label="Site footer">
-    <div class="footer-inner">
-      <div class="footer-brand-col"><a class="footer-brand" href="index.html" aria-label="FlowFreight home"><span class="brand-logo" aria-hidden="true"><img src="../assets/uploads/light logo.png" data-logo-light="../assets/uploads/light logo.png" data-logo-dark="../assets/uploads/dark logo.png" alt=""></span><span class="brand-name">FlowFreight</span></a><p class="footer-tagline">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p></div>
-      <div class="footer-nav-cols">
-        <div class="footer-col"><h3>Services</h3><ul><li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li><li><a href="compliance.html">Compliance Services</a></li></ul></div>
-        <div class="footer-col"><h3>Company</h3><ul><li><a href="index.html#top">About FlowFreight</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
-        <div class="footer-col"><h3>Resources</h3><ul><li><a href="answers.html">Answers</a></li></ul></div>
-        <div class="footer-col"><h3>Contact</h3><address><a href="tel:+17809371373">(780) 937 1373</a><a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a><span>8812 217st NW<br>Edmonton, AB T5T 4R4</span></address></div>
+  <footer class="site-footer w-full border-t border-[rgba(246,243,238,0.1)] bg-[#05060a] px-gutter pt-section pb-[calc(var(--spacing-section)*0.75)] text-[#d9d3cb]" aria-label="Site footer">
+      <div class="grid grid-cols-[1.25fr_2fr] items-start gap-10 max-[981px]:grid-cols-1">
+        <div class="flex flex-col gap-3">
+          <a class="inline-flex items-center gap-[0.6rem]" href="index.html" aria-label="FlowFreight home">
+            <span class="grid size-[42px] place-items-center overflow-hidden" aria-hidden="true">
+              <img
+                src="../assets/uploads/light logo.png"
+                data-logo-light="../assets/uploads/light logo.png"
+                data-logo-dark="../assets/uploads/dark logo.png"
+                alt=""
+            class="size-full object-contain in-data-[theme=dark]:-translate-x-0.5"
+              >
+            </span>
+            <span class="text-[1.08rem] leading-[1.2] font-[760] tracking-[-0.03em] whitespace-nowrap text-[#f6f3ee]">FlowFreight</span>
+          </a>
+          <p class="text-[0.85rem] leading-[1.45]">Compliance, Bookkeeping &amp; Tax<br>For Trucking Companies.</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-5 max-[981px]:grid-cols-2 max-[981px]:gap-6 max-[601px]:grid-cols-1">
+          <div class="footer-column">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="bookkeeping-tax.html">Bookkeeping &amp; Tax</a></li>
+              <li><a href="compliance.html">Compliance Services</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul>
+              <li><a href="index.html#top">About FlowFreight</a></li>
+              <li><a href="contact.html">Contact us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="answers.html">Answers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column" id="contact">
+            <h3>Contact</h3>
+            <address>
+              <a href="tel:+17809371373">(780) 937 1373</a>
+              <a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a>
+              <span>8812 217st NW<br>Edmonton, AB T5T 4R4</span>
+            </address>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="footer-bottom"><p class="footer-copyright">&copy; 2026 FlowFreight, All rights reserved.</p><div class="footer-legal-links"><a href="privacy.html">Privacy Policy</a><span class="footer-legal-divider" aria-hidden="true">|</span><a href="#terms">Terms of Service</a></div></div>
-  </footer>
+
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(246,243,238,0.12)] pt-5 text-[0.85rem] leading-[1.45]">
+        <p class="leading-[1.45]">&copy; 2026 FlowFreight, All rights reserved.</p>
+        <div class="flex items-center gap-2 [&>a]:text-[0.88rem] [&>a:hover]:text-[#ffb068] [&>a:hover]:underline [&>a:focus-visible]:text-[#ffb068]">
+          <a href="privacy.html">Privacy Policy</a>
+          <span class="text-line" aria-hidden="true">|</span>
+          <a href="#terms">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
 </body>
 </html>

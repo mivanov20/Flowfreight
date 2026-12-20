@@ -378,10 +378,7 @@ function initThemeToggle() {
     root.setAttribute("data-theme", nextTheme);
     localStorage.setItem(storageKey, nextTheme);
 
-    const switchingToDark = nextTheme === "dark";
-    toggle.textContent = switchingToDark ? "Light Mode" : "Dark Mode";
-    toggle.setAttribute("aria-pressed", String(switchingToDark));
-    toggle.setAttribute("aria-label", switchingToDark ? "Switch to light mode" : "Switch to dark mode");
+    toggle.setAttribute("aria-checked", String(nextTheme === "dark"));
 
     updateLogoSources(nextTheme);
   }
@@ -633,6 +630,256 @@ function initAnswersPage() {
   renderResults();
 }
 
+const pageByTopic = {
+  "start-business": { url: "start-business.html", name: "Start a Business" },
+  registrations: { url: "us-operations.html", name: "U.S. Operations" },
+  "us-operations": { url: "us-operations.html", name: "U.S. Operations" },
+  compliance: { url: "compliance.html", name: "Compliance Services" },
+  audits: { url: "compliance.html", name: "Compliance Services" },
+  bookkeeping: { url: "bookkeeping-tax.html", name: "Bookkeeping & Tax" },
+  "income-tax": { url: "bookkeeping-tax.html", name: "Bookkeeping & Tax" },
+  ifta: { url: "bookkeeping-tax.html", name: "Bookkeeping & Tax" },
+  pricing: { url: "pricing.html", name: "Pricing" }
+};
+
+const pricingAnswer = {
+  id: "pricing",
+  topic: "pricing",
+  question: "How much do your services cost?",
+  answer: "Starting prices for each service are listed on this page.",
+  keywords: "price prices pricing cost costs fee fees rate rates quote charge"
+};
+
+const searchStopWords = new Set("a an and are can do does for how i if in is it my much need of on or the to we what when who with you your".split(" "));
+
+// The "Browse By Topics" questions, loaded when the search box is set up.
+let topicAnswers = [];
+
+/** Returns up to five answers that match the words in the query, best match first. */
+function findAnswers(query) {
+  const words = (text) => text.toLowerCase().replace(/u\.s\./g, "us").split(/[^a-z0-9]+/).filter(Boolean);
+  const terms = words(query).filter((term) => term.length > 1 && !searchStopWords.has(term))
+    .map((term) => term.length > 3 ? term.replace(/s$/, "") : term);
+  const hits = (list, term) => list.some((word) => term.length > 2 ? word.startsWith(term) : word === term);
+
+  return [...topicAnswers, pricingAnswer, ...answersInventory]
+    .map((item) => {
+      const title = words(`${item.question} ${item.topic} ${item.keywords || ""}`);
+      const blocks = item.blocks || [];
+      const headings = words(blocks.filter(([kind]) => kind === "h").map(([, text]) => text).join(" "));
+      const body = words(item.answer || blocks.map(([, text]) => text).join(" "));
+      const score = terms.reduce((total, term) => total + (hits(title, term) ? 3 : hits(headings, term) ? 2 : hits(body, term) ? 1 : 0), 0);
+      return { item, score };
+    })
+    .filter((match) => match.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5)
+    .map((match) => match.item);
+}
+
+const answerUrl = (item) => item.blocks ? `answer.html?q=${item.id}` : `${pageByTopic[item.topic].url}?answer=${item.id}`;
+
+/** Lists matching answers under the search box; Enter opens the best match. */
+function initAnswerSearch() {
+  const input = document.getElementById("answers-search");
+  const list = document.getElementById("answers-suggestions");
+
+  if (!input || !list) {
+    return;
+  }
+
+  const linkClass = "block rounded-2xl border border-[rgba(246,243,238,0.18)] bg-[rgba(7,9,14,0.88)] px-4 py-3 text-[#f6f3ee] hover:border-gold focus-visible:border-gold";
+
+  function addLink(href, title, note) {
+    const link = document.createElement("a");
+    link.href = href;
+    link.className = linkClass;
+    const heading = document.createElement("strong");
+    heading.className = "block leading-[1.35]";
+    heading.textContent = title;
+    const detail = document.createElement("span");
+    detail.className = "block text-[0.85rem] text-[#ffb068]";
+    detail.textContent = note;
+    link.append(heading, detail);
+    list.append(link);
+  }
+
+  import("./answers-data.js").then(({ answers }) => {
+    topicAnswers = answers;
+    // Refresh the list if the visitor typed before the questions arrived.
+    input.dispatchEvent(new Event("input"));
+  });
+
+  input.addEventListener("input", () => {
+    list.replaceChildren();
+    if (!input.value.trim()) {
+      return;
+    }
+    const matches = findAnswers(input.value);
+    matches.forEach((item) => addLink(answerUrl(item), item.question, item.blocks ? "Read the answer →" : `Go to ${pageByTopic[item.topic].name} →`));
+    if (matches.length === 0) {
+      addLink("contact.html", "No answer matched that search.", "Ask us on the Contact page →");
+    }
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || !input.value.trim()) {
+      return;
+    }
+    const [best] = findAnswers(input.value);
+    window.location.href = best ? answerUrl(best) : "contact.html";
+  });
+}
+
+/** Shows the searched question and its answer at the top of the page the visitor was sent to. */
+function initAnswerBanner() {
+  const id = new URLSearchParams(window.location.search).get("answer");
+  const item = [pricingAnswer, ...answersInventory].find((entry) => entry.id === id);
+  const main = document.querySelector("main");
+
+  if (!item || !main) {
+    return;
+  }
+
+  const banner = document.createElement("section");
+  banner.className = "w-full border-b border-line bg-surface px-gutter py-6 text-left";
+  banner.setAttribute("aria-label", "Answer to your search");
+  const heading = document.createElement("h2");
+  heading.className = "text-[1.3rem] leading-[1.3] font-extrabold";
+  heading.textContent = item.question;
+  const text = document.createElement("p");
+  text.className = "mt-2 max-w-[62rem] leading-[1.6] text-muted";
+  text.textContent = item.answer;
+  banner.append(heading, text);
+  main.prepend(banner);
+}
+
+/** Gives every information box on the Bookkeeping & Tax page the height of the tallest one. */
+function initEqualCards() {
+  const cards = document.querySelectorAll("#bookkeeping-services .service-card, #income-tax-services .service-card");
+
+  if (cards.length === 0) {
+    return;
+  }
+
+  function equalize() {
+    cards.forEach((card) => { card.style.minHeight = ""; });
+    const tallest = Math.max(...Array.from(cards, (card) => card.offsetHeight));
+    cards.forEach((card) => { card.style.minHeight = `${tallest}px`; });
+  }
+
+  equalize();
+  window.addEventListener("resize", equalize);
+  document.fonts?.ready.then(equalize);
+}
+
+/** Opens a list of questions under a "Browse By Topics" button. */
+async function initTopicDropdowns() {
+  const section = document.getElementById("browse-by-topic");
+  if (!section) {
+    return;
+  }
+
+  const { answers } = await import("./answers-data.js");
+  const buttons = Array.from(section.querySelectorAll("button[data-topic]"));
+  const tabs = buttons[0].parentElement;
+  const menu = document.createElement("ul");
+  menu.id = "topic-questions";
+  menu.hidden = true;
+  menu.className = "absolute top-full z-20 mt-2 max-h-[60vh] w-[min(34rem,100%)] overflow-y-auto rounded-[18px] border border-line bg-surface p-2 shadow-card [&>li+li]:mt-2";
+  tabs.classList.add("relative");
+  section.classList.add("relative", "z-10");
+  tabs.append(menu);
+  let openButton = null;
+
+  function close() {
+    menu.hidden = true;
+    openButton?.setAttribute("aria-expanded", "false");
+    openButton = null;
+  }
+
+  function open(button) {
+    close();
+    menu.replaceChildren(...answers.filter((item) => item.topic === button.dataset.topic).map((item) => {
+      const link = document.createElement("a");
+      link.href = `answer.html?q=${item.id}`;
+      link.className = "block rounded-xl border border-line px-3 py-2 leading-[1.4] hover:border-gold hover:bg-[rgba(255,122,26,0.12)] hover:text-accent focus-visible:text-accent";
+      link.textContent = item.question;
+      const row = document.createElement("li");
+      row.append(link);
+      return row;
+    }));
+    menu.hidden = false;
+    menu.style.left = `${Math.max(0, Math.min(button.offsetLeft, tabs.clientWidth - menu.offsetWidth))}px`;
+    menu.style.top = `${button.offsetTop + button.offsetHeight}px`;
+    button.setAttribute("aria-expanded", "true");
+    openButton = button;
+  }
+
+  buttons.forEach((button) => {
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", menu.id);
+    button.addEventListener("click", () => (openButton === button ? close() : open(button)));
+  });
+  document.addEventListener("click", (event) => {
+    if (!tabs.contains(event.target)) {
+      close();
+    }
+  });
+  // The list is positioned from the button, so a new width would leave it out of place.
+  // Phones change height while scrolling, which must not close it.
+  let width = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth !== width) {
+      width = window.innerWidth;
+      close();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      openButton?.focus();
+      close();
+    }
+  });
+}
+
+/** Fills answer.html with the question named in the address, e.g. ?q=ifta-1. */
+async function initAnswerDetail() {
+  const body = document.getElementById("answer-body");
+  if (!body) {
+    return;
+  }
+
+  const { answers, topicNames } = await import("./answers-data.js");
+  const id = new URLSearchParams(window.location.search).get("q");
+  const item = answers.find((entry) => entry.id === id);
+  if (!item) {
+    return;
+  }
+
+  document.title = `FlowFreight | ${item.question}`;
+  document.getElementById("answer-topic").textContent = topicNames[item.topic];
+  document.getElementById("answer-question").textContent = item.question;
+  body.replaceChildren();
+  let list = null;
+  item.blocks.forEach(([kind, text]) => {
+    const element = document.createElement({ h: "h2", p: "p", li: "li" }[kind]);
+    element.textContent = text;
+    if (kind === "li") {
+      if (!list) {
+        list = document.createElement("ul");
+        list.className = "mt-3 list-disc pl-6 leading-[1.6]";
+        body.append(list);
+      }
+      list.append(element);
+      return;
+    }
+    list = null;
+    element.className = kind === "h" ? "mt-8 mb-2 text-[1.25rem] leading-[1.3] font-extrabold tracking-[-0.02em]" : "mt-3 leading-[1.6]";
+    body.append(element);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initMenuToggle();
@@ -642,4 +889,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initMilestones();
   initComplianceTracker();
   initEstimator();
+  initAnswerSearch();
+  initAnswerBanner();
+  initEqualCards();
+  initTopicDropdowns();
+  initAnswerDetail();
 });
