@@ -398,10 +398,13 @@ function isInRevealView(element) {
 }
 
 function initScrollReveal() {
-  const blocks = document.querySelectorAll(
+  revealOnScroll(document.querySelectorAll(
     "main.page-content > section:not(#top):not(.hero):not(.photo-hero), .site-footer"
-  );
+  ));
+}
 
+/** Fades blocks in as they scroll into view and out again as they leave it. */
+function revealOnScroll(blocks) {
   if (blocks.length === 0) {
     return;
   }
@@ -926,6 +929,10 @@ async function initAnswerDetail() {
     element.className = kind === "h" ? "mt-8 mb-2 text-[1.25rem] leading-[1.3] font-extrabold tracking-[-0.02em]" : "mt-3 leading-[1.6]";
     body.append(element);
   });
+
+  // The page is built after initScrollReveal has run, so its blocks are added here.
+  const page = document.getElementById("answer-page");
+  revealOnScroll([...page.children].flatMap((child) => (child === body ? [...body.children] : [child])));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
