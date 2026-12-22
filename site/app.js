@@ -819,7 +819,27 @@ async function initTopicDropdowns() {
   buttons.forEach((button) => {
     button.setAttribute("aria-expanded", "false");
     button.setAttribute("aria-controls", menu.id);
-    button.addEventListener("click", () => (openButton === button ? close() : open(button)));
+    // A mouse opens the list by hovering; touch and keyboard open and close it by clicking.
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && openButton !== button) {
+        open(button);
+      }
+    });
+    button.addEventListener("click", (event) => {
+      if (openButton !== button) {
+        open(button);
+      } else if (event.pointerType !== "mouse") {
+        close();
+      }
+    });
+  });
+  // The short delay lets the pointer cross the gap between a button and its list.
+  let closeTimer;
+  tabs.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+  tabs.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") {
+      closeTimer = setTimeout(close, 250);
+    }
   });
   document.addEventListener("click", (event) => {
     if (!tabs.contains(event.target)) {
