@@ -863,6 +863,33 @@ async function initTopicDropdowns() {
   });
 }
 
+/** Photos for answer pages, named by question id. */
+const answerPhotos = import.meta.glob("../assets/answers/*.webp", { eager: true, query: "?url", import: "default" });
+
+/** Puts the question's photo and title together in one card above the answer. */
+function showAnswerPhoto(item) {
+  const src = answerPhotos[`../assets/answers/${item.id}.webp`];
+  if (!src) {
+    return;
+  }
+
+  const topic = document.getElementById("answer-topic");
+  const card = document.createElement("div");
+  card.className = "card-box mb-8";
+  const photo = document.createElement("img");
+  photo.className = "block aspect-[3/2] w-full object-cover";
+  photo.src = src;
+  photo.width = 1200;
+  photo.height = 800;
+  // The photo only illustrates the question printed under it.
+  photo.alt = "";
+  const title = document.createElement("div");
+  title.className = "px-[1.35rem] pt-5 [&>h1]:mt-3";
+  topic.before(card);
+  title.append(topic, document.getElementById("answer-question"));
+  card.append(photo, title);
+}
+
 /** Fills answer.html with the question named in the address, e.g. ?q=ifta-1. */
 async function initAnswerDetail() {
   const body = document.getElementById("answer-body");
@@ -880,6 +907,7 @@ async function initAnswerDetail() {
   document.title = `FlowFreight | ${item.question}`;
   document.getElementById("answer-topic").textContent = topicNames[item.topic];
   document.getElementById("answer-question").textContent = item.question;
+  showAnswerPhoto(item);
   body.replaceChildren();
   let list = null;
   item.blocks.forEach(([kind, text]) => {
