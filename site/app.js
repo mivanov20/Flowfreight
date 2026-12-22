@@ -662,7 +662,7 @@ function findAnswers(query) {
     .map((term) => term.length > 3 ? term.replace(/s$/, "") : term);
   const hits = (list, term) => list.some((word) => term.length > 2 ? word.startsWith(term) : word === term);
 
-  return [...topicAnswers, pricingAnswer, ...answersInventory]
+  return [...topicAnswers, pricingAnswer]
     .map((item) => {
       const title = words(`${item.question} ${item.topic} ${item.keywords || ""}`);
       const blocks = item.blocks || [];
